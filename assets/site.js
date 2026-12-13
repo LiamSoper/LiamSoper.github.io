@@ -48,45 +48,6 @@ if (document.body.classList.contains('home')) {
   addEventListener('scroll', onScroll, {passive: true}); onScroll();
 }
 
-/* Recs: album and podcast artwork from Apple's public lookup (JSONP), favicons for newsletters.
-   Each tile keeps its initials if an image can't load. */
-const arts = [...document.querySelectorAll('[data-itunes-tile]')].map(t => [t.dataset.itunesTile, t, null])
-  .concat([...document.querySelectorAll('[data-pod]')].map(t => [t.dataset.pod, t, t.dataset.match]));
-if (arts.length) {
-  window.__art = res => {
-    for (const r of (res && res.results) || []) {
-      const id = String(r.collectionId || r.trackId);
-      for (const [want, tile, match] of arts) {
-        if (want !== id || tile.querySelector('img')) continue;
-        if (match && !String(r.collectionName || '').toLowerCase().includes(match)) continue;
-        const url = (r.artworkUrl600 || r.artworkUrl100 || '').replace(/\/\d+x\d+bb\./, '/600x600bb.');
-        if (!/^https:\/\//.test(url)) continue;
-        const img = new Image(); img.alt = ''; img.loading = 'lazy'; img.onload = () => tile.appendChild(img); img.src = url;
-      }
-    }
-  };
-  const sc = document.createElement('script');
-  sc.src = 'https://itunes.apple.com/lookup?id=' + arts.map(a => a[0]).join(',') + '&callback=__art';
-  document.body.appendChild(sc);
-}
-document.querySelectorAll('[data-book]').forEach((t, n) => {
-  const cb = '__book' + n;
-  window[cb] = res => {
-    const r = ((res && res.results) || []).find(x => String(x.trackName || '').toLowerCase().includes(t.dataset.match));
-    const url = r && String(r.artworkUrl100 || '').replace(/\/\d+x\d+bb\./, '/400x400bb.');
-    if (!url || !/^https:\/\//.test(url)) return;
-    const img = new Image(); img.alt = ''; img.onload = () => t.appendChild(img); img.src = url;
-  };
-  const sc = document.createElement('script');
-  sc.src = 'https://itunes.apple.com/search?entity=ebook&limit=5&term=' + encodeURIComponent(t.dataset.book) + '&callback=' + cb;
-  document.body.appendChild(sc);
-});
-document.querySelectorAll('[data-fav]').forEach(t => {
-  const img = new Image(); img.alt = '';
-  img.onload = () => { if (img.naturalWidth >= 32) { t.classList.add('fav'); t.appendChild(img); } };
-  img.src = 'https://www.google.com/s2/favicons?sz=128&domain=' + encodeURIComponent(t.dataset.fav);
-});
-
 /* Search: Cmd/Ctrl+K or the header button. Index is built with the site (assets/search.json). */
 const sd = document.getElementById('srch'), sq = document.getElementById('sq'), sr = document.getElementById('sres');
 const root = document.body.dataset.root || '';

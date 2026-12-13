@@ -1,0 +1,83 @@
+[
+ {
+  "key": "album-1440850428",
+  "lookup": 1440850428
+ },
+ {
+  "key": "album-1185722236",
+  "lookup": 1185722236
+ },
+ {
+  "key": "album-1786468896",
+  "lookup": 1786468896
+ },
+ {
+  "key": "album-1440844834",
+  "lookup": 1440844834
+ },
+ {
+  "key": "album-859841880",
+  "lookup": 859841880
+ },
+ {
+  "key": "album-1367926252",
+  "lookup": 1367926252
+ },
+ {
+  "key": "album-1673863134",
+  "lookup": 1673863134
+ },
+ {
+  "key": "album-367788829",
+  "lookup": 367788829
+ },
+ {
+  "key": "album-1440816296",
+  "lookup": 1440816296
+ },
+ {
+  "key": "album-59402993",
+  "lookup": 59402993
+ },
+ {
+  "key": "pod-990149481",
+  "lookup": 990149481,
+  "match": "knowledge"
+ },
+ {
+  "key": "pod-1154105909",
+  "lookup": 1154105909,
+  "match": "invest"
+ },
+ {
+  "key": "book-clear-thinking",
+  "search": "Clear Thinking Shane Parrish",
+  "match": "clear thinking"
+ },
+ {
+  "key": "book-art-of-learning",
+  "search": "The Art of Learning Josh Waitzkin",
+  "match": "art of learning"
+ },
+ {
+  "key": "book-psychology-of-money",
+  "search": "The Psychology of Money Morgan Housel",
+  "match": "psychology of money"
+ },
+ {
+  "key": "news-internationalintrigue.io",
+  "favicon": "internationalintrigue.io"
+ },
+ {
+  "key": "news-thedailyupside.com",
+  "favicon": "thedailyupside.com"
+ },
+ {
+  "key": "news-fs.blog",
+  "favicon": "fs.blog"
+ },
+ {
+  "key": "news-stratechery.com",
+  "favicon": "stratechery.com"
+ }
+]
