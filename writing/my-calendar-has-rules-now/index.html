@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My calendar has rules now. Why I built my own scheduling link. | Liam Soper</title>
+<meta name="claude:search" content="Personal website of a Boston builder: home page with portrait and headline, writing, projects, an about page with a cat photo strip, and recommendations. Clean white pages, navy serif headings and one blue accent.">
+<meta name="description" content="Scheduling tools are good products. They just didn&#x27;t know me. So I built my own, and my first tester broke it in ten minutes.">
+<meta property="og:title" content="My calendar has rules now. Why I built my own scheduling link. | Liam Soper">
+<meta property="og:description" content="Scheduling tools are good products. They just didn&#x27;t know me. So I built my own, and my first tester broke it in ten minutes.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://liamsoper.com/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1729">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-root="../../">
+<header class="hd"><div class="wrap">
+<a class="brand" href="../../"><img src="../../assets/favicon.svg" alt="" width="36" height="36">Liam Soper</a>
+<nav class="nav" aria-label="Main"><a href="../../writing/" aria-current=page>Writing</a><a href="../../projects/">Projects</a><a href="../../about/">About</a><a href="../../recs/">Recs</a></nav>
+<button class="icnbtn" type="button" data-search aria-label="Search the site (Cmd K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+<a class="btn" href="../../meet/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book time</a>
+</div></header>
+<main>
+<article class="page"><div class="wrap narrow">
+<p class="meta"><span class="chip">Building</span><span>December 2026</span><span>6 min read</span></p>
+<h1 style="font-size:clamp(34px,5vw,52px)">My calendar has rules now. Why I built my own scheduling link.</h1>
+<p class="dek">Scheduling tools are good products. They just didn't know me. So I built my own, and my first tester broke it in ten minutes.</p>
+<div class="byline"><img src="../../assets/img/liam-avatar.jpg" alt=""><div><b>Liam Soper</b>Boston</div></div>
+<div class="post">
+<p>I used a popular scheduling app for months. It worked the way a rental car works. It got people onto my calendar, but it never knew me. It couldn't tell which of my blocked-off times were actually flexible, and every change meant digging through menus, sub-menus and settings for the settings.</p>
+<p>My weeks don't look the same twice. Some weeks I want three networking calls. Some weeks I want zero so I can build. My work calendar, my fiancée's schedule, our shared plans and Thursday nights at Venture Caf&eacute; all have opinions about when I'm free. Not everyone follows the same schedule every week, and most tools assume you do.</p>
+<p>So I wrote down the rules I actually wanted:</p>
+<ul>
+<li>Video and phone calls confirm themselves if the time is still open.</li>
+<li>Coffee and recruiter screens wait for my yes.</li>
+<li>No more than three networking calls a week, so building time stays protected.</li>
+<li>My work calendar always wins.</li>
+<li>Simple enough for friends and family who don't want to learn a new app.</li>
+</ul>
+<p>And one thing I've never seen a scheduling tool show: how much time it saved me compared to the usual back and forth.</p>
+<p>That last one matters most. It's the lens I'm using for everything I build right now. The win isn't the feature list. It's how much time something gives back in a week, and how much it takes off my plate.</p>
+
+<h2>What I built</h2>
+<ol class="flow" aria-label="How a booking flows">
+<li><b>My calendars</b>Work, personal and shared plans</li>
+<li><b>Rules engine</b>Finds open times: caps, buffers, travel time</li>
+<li><b>liamsoper.com/meet</b>You pick a time and send it in one click</li>
+<li><b>My inbox</b>The request lands as an email</li>
+<li><b>Invite</b><span class="split"><span class="a">Video or phone: sent automatically</span><span class="m">Coffee or screen: I approve first</span></span></li>
+</ol>
+<p class="cap">An hourly AI run checks every request again before anything goes out.</p>
+<p>The interface was the easiest part. I described what I wanted, Claude built it, and I kept pushing on details until it felt right.</p>
+<p>The hard part was everything around it: moving from a page inside an AI app to a real website, buying a domain, and learning GitHub and DNS settings I'd never touched. The first version also had the AI tool's name right there on the page. Nothing against the tool, but it's hard to feel like a product is yours when someone else's name is on it.</p>
+
+<h2>What broke</h2>
+<p>I asked my fiancée to try it. She found the three biggest problems in about ten minutes.</p>
+<ol>
+<li><b>The request button opened Outlook.</b> On her laptop, booking a time meant switching apps. You should never make someone open another app to ask for a meeting. Now it's one click and done.</li>
+<li><b>Dark mode was the default, and it didn't look great.</b> Fixed, and then I redesigned the whole thing anyway.</li>
+<li><b>It looked like a generic AI website.</b> Fair. That's fixable. What's worse than a generic first version is not building anything at all.</li>
+</ol>
+<p>One limit is still there: new bookings get processed once an hour, so a video call invite can take up to an hour to show up. Next up is checking my calendar live the moment someone books, so confirmations are instant.</p>
+
+<h2>What I'd tell someone else</h2>
+<ul>
+<li><b>Test every option yourself, then hand it to one real person on day one.</b> They'll find what you can't.</li>
+<li><b>Pick the three features that matter and be great at those.</b> Basics first, niche later.</li>
+<li><b>It's easier to start than you think.</b> It doesn't have to be perfect, and you don't have to reinvent the wheel. Try the tools that exist, notice where they fall flat, and build for that gap.</li>
+</ul>
+<p>What's next: a booking link for friends and family, a way for a group to pick one time together, and eventually a version you can just ask, like a chat.</p>
+
+<h2>Try it</h2>
+<p>If you want to talk product, AI or philosophy, <a href="../../meet/">grab a time at liamsoper.com/meet</a>. And if something breaks, tell me. That's kind of the point.</p>
+</div>
+<form class="fb" data-fb="post" data-need="Pick an answer or add a note." novalidate><h3>Was this useful?</h3><div class="row" role="group" aria-label="Was this useful?"><button type="button" class="opt" data-v="Yes" aria-pressed="false">Yes</button><button type="button" class="opt" data-v="Not really" aria-pressed="false">Not really</button></div><label class="more-q">What would make it better? (optional)<textarea name="message"></textarea></label><label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><button class="btn" type="submit">Send</button><p class="err" hidden></p></form>
+</div></article>
+</main>
+<footer class="ft"><div class="wrap">
+<div><a class="brand" href="../../"><img src="../../assets/favicon.svg" alt="" width="36" height="36">Liam Soper</a><p class="tag">Philosophical engineering. Big questions, small tools.</p>
+<div class="soc"><a href="https://www.linkedin.com/in/liam-soper/" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a><a href="https://www.instagram.com/liamsoper/" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a><a href="mailto:liamsoper@gmail.com" aria-label="Email liamsoper@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></div>
+<p class="copy">&copy; 2026 Liam Soper. Made in Boston.</p></div>
+<div><h4>Site</h4><ul><li><a href="../../writing/">Writing</a></li><li><a href="../../projects/">Projects</a></li><li><a href="../../about/">About</a></li><li><a href="../../recs/">Recs</a></li></ul></div>
+<div><h4>Say hi</h4><ul><li><a href="../../meet/">Book time</a></li><li><a href="mailto:liamsoper@gmail.com">liamsoper@gmail.com</a></li><li><button class="linkbtn small" type="button" data-open-fix>Suggest a fix</button></li></ul></div>
+</div></footer>
+<dialog id="fixdlg" aria-label="Suggest a fix"><button class="x" type="button" data-close aria-label="Close">&times;</button>
+<form class="fb" data-fb="fix" data-need="Tell me what to fix first." novalidate><h3>Spot something broken, confusing or ugly?</h3><label class="more-q">What should I fix?<textarea name="message"></textarea></label><label>Your name (optional)<input name="name" autocomplete="name"></label><label>Your email, if you want a reply<input name="email" type="email" autocomplete="email"></label><label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><button class="btn" type="submit">Send</button><p class="err" hidden></p></form>
+</dialog>
+<dialog id="srch" aria-label="Search"><div class="sbox"><input id="sq" type="search" placeholder="Search posts and pages" autocomplete="off" aria-label="Search"><button class="x" type="button" data-close-s aria-label="Close">&times;</button></div><ul id="sres" class="sres"></ul></dialog>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
