@@ -1,0 +1,53 @@
+# Downloads album, podcast, book and newsletter artwork for the Recs page into assets/covers/,
+# so the site never depends on another service at page load. Runs whenever assets/covers.json
+# changes, or by hand from the Actions tab ("Run workflow").
+name: Fetch cover art
+on:
+  push:
+    paths: ['assets/covers.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  covers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download missing covers
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.request, urllib.parse
+          os.makedirs('assets/covers', exist_ok=True)
+          def get(url):
+              req = urllib.request.Request(url, headers={'User-Agent': 'liamsoper.com cover fetcher'})
+              return urllib.request.urlopen(req, timeout=30).read()
+          def big(u):
+              return re.sub(r'/\d+x\d+bb\.', '/600x600bb.', u)
+          for c in json.load(open('assets/covers.json')):
+              ext = 'png' if 'favicon' in c else 'jpg'
+              path = f"assets/covers/{c['key']}.{ext}"
+              if os.path.exists(path):
+                  continue
+              try:
+                  if 'favicon' in c:
+                      data = get('https://www.google.com/s2/favicons?sz=128&domain=' + urllib.parse.quote(c['favicon']))
+                  else:
+                      if 'lookup' in c:
+                          res = json.loads(get(f"https://itunes.apple.com/lookup?id={c['lookup']}&country=us"))['results']
+                      else:
+                          res = json.loads(get('https://itunes.apple.com/search?entity=ebook&limit=10&country=us&term=' + urllib.parse.quote(c['search'])))['results']
+                      m = c.get('match', '').lower()
+                      hit = next((r for r in res if not m or m in (r.get('collectionName') or r.get('trackName') or '').lower()), None)
+                      if not hit or not hit.get('artworkUrl100'):
+                          print('no match for', c['key']); continue
+                      data = get(big(hit['artworkUrl100']))
+                  open(path, 'wb').write(data); print('saved', path, len(data))
+              except Exception as e:
+                  print('failed', c['key'], e)
+          PY
+      - name: Commit new covers
+        run: |
+          git config user.name "cover-bot"
+          git config user.email "cover-bot@users.noreply.github.com"
+          git add assets/covers
+          git diff --cached --quiet || (git commit -m "Add cover art" && git push)
