@@ -16,7 +16,7 @@
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=23e5d65e">
+<link rel="stylesheet" href="../../assets/site.css?v=d960b296">
 </head>
 <body data-root="../../">
 <header class="hd"><div class="wrap">
@@ -32,9 +32,9 @@
 <p class="dek">Scheduling tools are good products. They just didn't know me. So I built my own, and my first tester broke it in ten minutes.</p>
 <div class="byline"><img src="../../assets/img/liam-avatar.jpg" alt=""><div><b>Liam Soper</b>Boston</div></div>
 <div class="post">
-<p>I used a popular scheduling app for months. It worked the way a rental car works. It got people onto my calendar, but it never knew me. It couldn't tell which of my blocked-off times were actually flexible, and every change meant digging through menus, sub-menus and settings for the settings.</p>
+<p>I used a popular scheduling app for months. It worked the way a rental car works. It got people onto my calendar, but it never knew me. It couldn't tell which of my blocked-off times were flexible, and every change meant digging through menus, sub-menus and settings for the settings.</p>
 <p>My weeks don't look the same twice. Some weeks I want three networking calls. Some weeks I want zero so I can build. Work, my fiancée's schedule, our shared plans and Thursday nights at Venture Caf&eacute; all have opinions about when I'm free. Not everyone follows the same schedule every week, and most tools assume you do.</p>
-<p>So I wrote down the rules I actually wanted:</p>
+<p>So I wrote down the rules I wanted:</p>
 <ul>
 <li>Video and phone calls confirm themselves if the time is still open.</li>
 <li>Coffee and in-person networking wait for my yes.</li>
@@ -57,7 +57,7 @@
 <div class="rfoot"><p id="rsay" aria-live="polite"></p><button type="button" class="rreset" id="rreset">Start over</button></div>
 </section>
 <p>And one thing I've never seen a scheduling tool show: how much time it saved me compared to the usual back and forth.</p>
-<p>That last one matters most. It's the lens I'm using for everything I build right now. The win isn't the feature list. It's how much time something gives back in a week, and how much it takes off my plate.</p>
+<p>Time is the one thing I can't make more of. If a tool gives me back an hour a week, that's an hour I get to spend with my fiancée, my family and my friends, or on the next thing I want to build.</p>
 
 <h2>What I built</h2>
 <ol class="flow" aria-label="How a booking flows">
@@ -70,14 +70,14 @@
 </ol>
 <p class="cap">The check happens the moment you book, so two people can't grab the same time.</p>
 <p>The interface was the easiest part. I described what I wanted, Claude built it, and I kept pushing on details until it felt right.</p>
-<p>The hard part was everything around it: moving from a page inside an AI app to a real website, buying a domain, and learning GitHub and DNS settings I'd never touched. The first version also had the AI tool's name right there on the page. Nothing against the tool, but it's hard to feel like a product is yours when someone else's name is on it.</p>
+<p>The hard part was everything around it: moving from a page inside an AI app to my own website, buying a domain, and learning GitHub and DNS settings I'd never touched. The first version also had the AI tool's name right there on the page. Nothing against the tool, but it's hard to feel like a product is yours when someone else's name is on it.</p>
 
 <h2>What broke</h2>
 <p>I asked my fiancée to try it. She found the three biggest problems in about ten minutes.</p>
 <ol>
 <li><b>The request button opened Outlook.</b> On her laptop, booking a time meant switching apps. You should never make someone open another app to ask for a meeting. Now it's one click and done.</li>
 <li><b>Dark mode was the default, and it didn't look great.</b> Fixed, and then I redesigned the whole thing anyway.</li>
-<li><b>It looked like a generic AI website.</b> Fair. That's fixable. What's worse than a generic first version is not building anything at all.</li>
+<li><b>It looked like a generic AI website.</b> Fair. I'd still rather put out something generic than not build it at all.</li>
 </ol>
 <p>One limit took longer. At first, bookings got processed once an hour, so a video call invite could take up to an hour to show up. Now my calendar gets checked the moment someone books, and the invite goes out right away.</p>
 
@@ -96,17 +96,17 @@
 </div></article>
 </main>
 <footer class="ft"><div class="wrap">
-<div><a class="brand" href="../../"><img src="../../assets/favicon.svg" alt="" width="36" height="36">Liam Soper</a><p class="tag">Philosophical engineering. Big questions, small tools.</p>
-<div class="soc"><a href="https://www.linkedin.com/in/liam-soper/" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a><a href="https://www.instagram.com/liamsoper/" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a><a href="mailto:liamsoper@gmail.com" aria-label="Email liamsoper@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></div>
+<div><a class="brand" href="../../"><img src="../../assets/favicon.svg" alt="" width="36" height="36">Liam Soper</a><p class="tag">Big questions, small tools.</p>
+<div class="soc"><a href="https://www.linkedin.com/in/liam-soper/" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a><a href="https://www.instagram.com/liamsoper/" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a><a href="../../contact/" aria-label="Contact Liam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></div>
 <p class="copy">&copy; 2026 Liam Soper. Made in Boston.</p></div>
 <div><h4>Site</h4><ul><li><a href="../../writing/">Writing</a></li><li><a href="../../projects/">Projects</a></li><li><a href="../../about/">About</a></li><li><a href="../../recs/">Recs</a></li></ul></div>
-<div><h4>Say hi</h4><ul><li><a href="../../meet/">Book time</a></li><li><a href="mailto:liamsoper@gmail.com">liamsoper@gmail.com</a></li><li><button class="linkbtn small" type="button" data-open-fix>Suggest a fix</button></li></ul></div>
+<div><h4>Say hi</h4><ul><li><a href="../../meet/">Book time</a></li><li><a href="../../contact/">Contact</a></li><li><button class="linkbtn small" type="button" data-open-fix>Share a glitch or idea</button></li></ul></div>
 </div></footer>
-<div class="yumi" id="yumi"><div class="ycard" id="ycard" role="dialog" aria-label="Yumi, Quality Control" hidden><b>Yumi, Quality Control</b><p>Find anything broken, confusing or ugly? I'll make sure he hears about it.</p><div><button class="btn" type="button" data-open-fix>Report it</button><a href="../../about/#qc">Meet Yumi</a></div><button class="ynap" type="button" id="ynap">Let her nap</button></div><button class="ybtn" type="button" id="ybtn" aria-expanded="false" aria-controls="ycard" aria-label="Yumi, Quality Control"><img src="../../assets/img/yumi-sticker.webp?v=23e5d65e" alt="" width="264" height="336"></button></div>
-<dialog id="fixdlg" aria-label="Suggest a fix"><button class="x" type="button" data-close aria-label="Close">&times;</button>
-<form class="fb" data-fb="fix" data-need="Tell me what to fix first." novalidate><h3>Spot something broken, confusing or ugly?</h3><label class="more-q">What should I fix?<textarea name="message"></textarea></label><label>Your name (optional)<input name="name" autocomplete="name"></label><label>Your email, if you want a reply<input name="email" type="email" autocomplete="email"></label><label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><button class="btn" type="submit">Send</button><p class="err" hidden></p></form>
+<div class="yumi" id="yumi"><div class="ycard" id="ycard" role="dialog" aria-label="Yumi, Quality Control" hidden><b>Yumi, Quality Control</b><p>Found a glitch, or have a better idea? I'll make sure he hears about it.</p><div><button class="btn" type="button" data-open-fix>Tell me</button><a href="../../about/#qc">Meet Yumi</a></div><button class="ynap" type="button" id="ynap">Let her nap</button></div><button class="ybtn" type="button" id="ybtn" aria-expanded="false" aria-controls="ycard" aria-label="Yumi, Quality Control"><img src="../../assets/img/yumi-sticker.webp?v=d960b296" alt="" width="264" height="336"></button></div>
+<dialog id="fixdlg" aria-labelledby="fixh"><button class="x" type="button" data-close aria-label="Close">&times;</button>
+<form class="fb" data-fb="fix" data-note data-need="Add a line about it first." novalidate><h3 id="fixh">Help me make this better</h3><div class="row" role="group" aria-label="What kind of note is it?"><button class="opt" type="button" data-v="Something broke" aria-pressed="false">Something broke</button><button class="opt" type="button" data-v="It confused me" aria-pressed="false">It confused me</button><button class="opt" type="button" data-v="Better idea" aria-pressed="false">I have a better idea</button></div><label>What happened, or what would you change?<textarea name="message"></textarea></label><label>Your email, if you want a reply<input name="email" type="email" autocomplete="email"></label><label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><p class="err" role="alert" hidden></p><button class="btn" type="submit">Send</button></form>
 </dialog>
 <dialog id="srch" aria-label="Search"><div class="sbox"><input id="sq" type="search" placeholder="Search posts and pages" autocomplete="off" aria-label="Search"><button class="x" type="button" data-close-s aria-label="Close">&times;</button></div><ul id="sres" class="sres"></ul></dialog>
-<script src="../../assets/site.js?v=23e5d65e"></script>
+<script src="../../assets/site.js?v=d960b296"></script>
 </body>
 </html>

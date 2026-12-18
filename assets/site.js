@@ -4,17 +4,20 @@ const SEND_URL = 'https://script.google.com/macros/s/AKfycbz0mb8IHbjmk5zIaDjLPmQ
 
 document.querySelectorAll('form[data-fb]').forEach(f => {
   let answer = '';
-  f.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+  const blank = f.innerHTML;
+  f.reset0 = () => { if (f.querySelector('.ok')) { f.innerHTML = blank; answer = ''; } };
+  f.addEventListener('click', e => {
+    const b = e.target.closest('.opt'); if (!b) return;
     answer = b.dataset.v;
     f.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', x === b));
     const more = f.querySelector('.more-q'); if (more) more.hidden = false;
-  }));
+  });
   f.addEventListener('submit', async e => {
     e.preventDefault();
     const val = n => (f.querySelector(`[name=${n}]`) || {}).value || '';
     const msg = val('message').trim();
     const err = f.querySelector('.err');
-    if (!answer && !msg) { err.hidden = false; err.textContent = f.dataset.need || 'Add a note first.'; return; }
+    if (!msg && (!answer || 'note' in f.dataset)) { err.hidden = false; err.textContent = f.dataset.need || 'Add a note first.'; return; }
     err.hidden = true;
     const go = f.querySelector('button[type=submit]'); go.disabled = true; const label = go.textContent; go.textContent = 'Sending…';
     const payload = {kind: 'feedback', form: f.dataset.fb, page: location.pathname, answer, message: msg,
@@ -35,12 +38,13 @@ document.querySelectorAll('form[data-fb]').forEach(f => {
   });
 });
 
-/* "Suggestions? Tell me what to fix" dialog in the footer */
+/* "Help me make this better" dialog: footer link and Yumi */
 const dlg = document.getElementById('fixdlg');
 document.querySelectorAll('[data-open-fix]').forEach(b => b.addEventListener('click', () => {
-  if (dlg && dlg.showModal) dlg.showModal(); else location.href = 'mailto:liamsoper@gmail.com';
+  if (dlg && dlg.showModal) { dlg.querySelector('form').reset0(); dlg.showModal(); } else location.href = 'mailto:liamsoper@gmail.com';
 }));
 document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => dlg && dlg.close()));
+if (dlg) dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
 /* Home: header turns solid once you scroll past the hero's top */
 if (document.body.classList.contains('home')) {
