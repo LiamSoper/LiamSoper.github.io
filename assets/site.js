@@ -78,4 +78,57 @@ if (sq) {
     if (e.key === 'Enter') { e.preventDefault(); links[sel].click(); }
   });
 }
+
+/* "Play with the rules": a made-up week that follows the same rules as the real booking page */
+const rg = document.getElementById('rgrid');
+if (rg) {
+  const WEEK = [
+    ['Mon', ['Lunch', 'work', 'Team meeting'], ['Evening']],
+    ['Tue', ['Lunch'], ['Evening', 'plans', 'Date night']],
+    ['Wed', ['Lunch', 'work', 'Project review'], ['Evening']],
+    ['Thu', ['Lunch'], ['Evening', 'thu', 'Networking event']],
+    ['Fri', ['Lunch'], null],
+    ['Sat', ['Morning'], null],
+    ['Sun', ['Morning', 'plans', 'Family brunch'], null]
+  ];
+  const on = {work: true, plans: true, thu: true, day: true, week: true};
+  let booked = [];
+  const say = document.getElementById('rsay');
+  const state = (d, i, c) => {
+    const id = d + i;
+    if (booked.includes(id)) return ['booked', 'Booked'];
+    if (c[1] && on[c[1]]) return ['shut', c[2]];
+    if (on.week && booked.length >= 3) return ['shut', 'Week is full'];
+    if (on.day && booked.some(b => b.slice(0, 3) === d)) return ['shut', 'One a day'];
+    return ['open', 'Open'];
+  };
+  const drawWeek = () => {
+    let open = 0, total = 0, clash = 0;
+    const rows = WEEK.map(([d, ...cs]) => `<div class="rrow"><b>${d}</b>${cs.map((c, i) => {
+      if (!c) return '<span></span>';
+      total++; const [k, t] = state(d, i, c); if (k === 'open') open++; if (k === 'booked' && c[1]) clash++;
+      const l = cs[1] ? t : `${c[0]}: ${t.charAt(0).toLowerCase() + t.slice(1)}`;
+      return k === 'shut' ? `<span class="rc shut">${l}</span>` : `<button type="button" class="rc ${k}" data-id="${d + i}" aria-pressed="${k === 'booked'}" aria-label="${d} ${c[0].toLowerCase()}, ${k === 'open' ? 'open, book it' : 'booked, cancel it'}">${l}</button>`;
+    }).join('')}</div>`).join('');
+    rg.innerHTML = '<div class="rrow rh" aria-hidden="true"><span></span><span>Lunch</span><span>Evening</span></div>' + rows;
+    const n = booked.length;
+    say.textContent = clash ? `You just booked over something real. That's the problem I had.`
+      : !Object.values(on).some(Boolean) ? `${open} of ${total} times open. No rules, no life.`
+      : n >= 3 && on.week ? 'Three calls booked. The rest of the week is for building.'
+      : n ? `${n} booked, ${open} still open.` : `${open} of ${total} times open. Tap one to book it.`;
+  };
+  document.querySelectorAll('.rsw button').forEach(b => b.addEventListener('click', () => {
+    on[b.dataset.r] = !on[b.dataset.r]; b.setAttribute('aria-pressed', on[b.dataset.r]); drawWeek();
+  }));
+  rg.addEventListener('click', e => {
+    const b = e.target.closest('[data-id]'); if (!b) return; const id = b.dataset.id;
+    booked = booked.includes(id) ? booked.filter(x => x !== id) : booked.concat(id); drawWeek();
+    const again = rg.querySelector(`[data-id="${id}"]`); if (again) again.focus({preventScroll: true});
+  });
+  document.getElementById('rreset').addEventListener('click', () => {
+    booked = []; Object.keys(on).forEach(k => { on[k] = true; });
+    document.querySelectorAll('.rsw button').forEach(b => b.setAttribute('aria-pressed', 'true')); drawWeek();
+  });
+  drawWeek();
+}
 }

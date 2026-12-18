@@ -26,7 +26,7 @@
 </div></header>
 <main>
 <article class="page"><div class="wrap narrow">
-<p class="meta"><span class="chip">Building</span><span>December 2026</span><span>6 min read</span></p>
+<p class="meta"><span class="chip">Building</span><span>December 2026</span><span>3 min read</span></p>
 <h1 style="font-size:clamp(34px,5vw,52px)">My calendar has rules now. Why I built my own scheduling link.</h1>
 <p class="dek">Scheduling tools are good products. They just didn't know me. So I built my own, and my first tester broke it in ten minutes.</p>
 <div class="byline"><img src="../../assets/img/liam-avatar.jpg" alt=""><div><b>Liam Soper</b>Boston</div></div>
@@ -41,6 +41,20 @@
 <li>My work calendar always wins.</li>
 <li>Simple enough for friends and family who don't want to learn a new app.</li>
 </ul>
+
+<section class="rules" id="rules" aria-labelledby="rulesh">
+<h3 id="rulesh">Play with the rules</h3>
+<p class="rsub">A made-up week. Switch my rules on and off, then book a few calls and watch the week close up.</p>
+<div class="rsw" role="group" aria-label="Rules">
+<button type="button" data-r="work" aria-pressed="true">Work calendar wins</button>
+<button type="button" data-r="plans" aria-pressed="true">Our plans count too</button>
+<button type="button" data-r="thu" aria-pressed="true">Thursday nights are taken</button>
+<button type="button" data-r="day" aria-pressed="true">One call a day</button>
+<button type="button" data-r="week" aria-pressed="true">Three calls a week</button>
+</div>
+<div class="rgrid" id="rgrid"></div>
+<div class="rfoot"><p id="rsay" aria-live="polite"></p><button type="button" class="rreset" id="rreset">Start over</button></div>
+</section>
 <p>And one thing I've never seen a scheduling tool show: how much time it saved me compared to the usual back and forth.</p>
 <p>That last one matters most. It's the lens I'm using for everything I build right now. The win isn't the feature list. It's how much time something gives back in a week, and how much it takes off my plate.</p>
 
@@ -49,10 +63,10 @@
 <li><b>My calendars</b>Work, personal and shared plans</li>
 <li><b>Rules engine</b>Finds open times: caps, buffers, travel time</li>
 <li><b>liamsoper.com/meet</b>You pick a time and send it in one click</li>
-<li><b>My inbox</b>The request lands as an email</li>
+<li><b>Live check</b>Is that time still open on every calendar?</li>
 <li><b>Invite</b><span class="split"><span class="a">Video or phone: sent automatically</span><span class="m">Coffee or screen: I approve first</span></span></li>
 </ol>
-<p class="cap">An hourly AI run checks every request again before anything goes out.</p>
+<p class="cap">The check happens the moment you book, so two people can't grab the same time.</p>
 <p>The interface was the easiest part. I described what I wanted, Claude built it, and I kept pushing on details until it felt right.</p>
 <p>The hard part was everything around it: moving from a page inside an AI app to a real website, buying a domain, and learning GitHub and DNS settings I'd never touched. The first version also had the AI tool's name right there on the page. Nothing against the tool, but it's hard to feel like a product is yours when someone else's name is on it.</p>
 
@@ -63,7 +77,7 @@
 <li><b>Dark mode was the default, and it didn't look great.</b> Fixed, and then I redesigned the whole thing anyway.</li>
 <li><b>It looked like a generic AI website.</b> Fair. That's fixable. What's worse than a generic first version is not building anything at all.</li>
 </ol>
-<p>One limit is still there: new bookings get processed once an hour, so a video call invite can take up to an hour to show up. Next up is checking my calendar live the moment someone books, so confirmations are instant.</p>
+<p>One limit took longer. At first, bookings got processed once an hour, so a video call invite could take up to an hour to show up. Now my calendar gets checked the moment someone books, and the invite goes out right away.</p>
 
 <h2>What I'd tell someone else</h2>
 <ul>
