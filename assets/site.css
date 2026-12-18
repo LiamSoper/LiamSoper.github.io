@@ -42,7 +42,7 @@ p{margin:0 0 1em}
 .hero{position:relative;overflow:hidden;background:#1f2a1d;color:#fff;margin-top:-69px;min-height:min(92vh,780px);display:flex;align-items:center}
 .hbg{position:absolute;inset:0;background:url(img/hero-bg.jpg) center/cover;transform:scale(1.1)}
 .hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(12 18 14/.78) 0%,rgb(12 18 14/.45) 55%,rgb(12 18 14/.15) 100%)}
-.hfig{position:absolute;top:0;right:0;height:100%;width:min(52%,720px);object-fit:cover;object-position:100% 12%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgb(0 0 0/.6) 22%,#000 45%);mask-image:linear-gradient(90deg,transparent 0%,rgb(0 0 0/.6) 22%,#000 45%)}
+.hfig{position:absolute;top:0;right:0;height:100%;width:min(52%,720px);object-fit:cover;object-position:100% 12%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgb(0 0 0/.08) 8%,rgb(0 0 0/.3) 18%,rgb(0 0 0/.68) 32%,rgb(0 0 0/.92) 44%,#000 54%);mask-image:linear-gradient(90deg,transparent 0%,rgb(0 0 0/.08) 8%,rgb(0 0 0/.3) 18%,rgb(0 0 0/.68) 32%,rgb(0 0 0/.92) 44%,#000 54%)}
 .hin{position:relative;width:100%;padding-top:110px;padding-bottom:70px}
 .htxt{max-width:600px}
 .hero h1{color:#fff}
