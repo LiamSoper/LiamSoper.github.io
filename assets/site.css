@@ -118,18 +118,28 @@ a.card:hover{border-color:var(--navy);transform:translateY(-2px)}
 .byline img{width:44px;height:44px;border-radius:50%;object-fit:cover}
 .byline b{color:var(--ink);display:block}
 
-/* flow diagram: one step per row */
-.flow{list-style:none;margin:28px 0;padding:0;display:grid;gap:10px;counter-reset:f}
-.flow li{position:relative;display:grid;grid-template-columns:32px minmax(0,170px) minmax(0,1fr);gap:4px 14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.45;margin:0}
-.flow li b{font-size:16px;color:var(--navy);overflow-wrap:anywhere}
-.flow li::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;font-weight:700;grid-row:1/3}
-.flow li:not(:last-child)::after{content:"";position:absolute;left:29px;bottom:-12px;width:9px;height:9px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(45deg);background:var(--bg);z-index:1}
-.flow .split{display:flex;flex-wrap:wrap;gap:6px}
-.flow .split span{font-size:14px;padding:4px 10px;border-radius:8px}
-.flow .a{background:var(--blue2);color:var(--blue)}
+/* flow diagram: one line runs through every step, then splits in two */
+.flow,.post .flow{--x:23px;list-style:none;margin:28px 0 24px;padding:30px 30px 32px;background:var(--card);border:1px solid var(--line);border-radius:22px}
+.flow li{margin:0}
+.flow>li{position:relative;display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 18px;align-items:start;padding-bottom:26px}
+.flow>li.end{padding-bottom:0;align-items:center}
+.flow>li:not(.end)::before{content:"";position:absolute;left:calc(var(--x) - 1px);top:46px;bottom:0;width:2px;background:#c9dbff}
+.nd{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--blue2);color:var(--blue)}
+.nd svg{width:23px;height:23px;fill:currentColor}
+.end .nd{background:var(--blue);color:#fff}
+.flow b{display:block;font-size:17px;line-height:1.3;color:var(--navy);overflow-wrap:anywhere}
+.flow p{margin:2px 0 0;font-size:15.5px;line-height:1.45;color:var(--mut)}
+.flow ul{grid-column:1/-1;list-style:none;margin:0;padding:18px 0 0 64px;display:grid;gap:12px}
+.flow ul li{position:relative;display:flex;align-items:center;gap:13px;padding:13px 16px;border-radius:14px;font-size:15px;line-height:1.4}
+.flow ul li::before{content:"";position:absolute;right:100%;bottom:50%;width:41px;height:calc(50% + 18px);border:solid #c9dbff;border-width:0 0 2px 2px;border-bottom-left-radius:16px;margin-bottom:-1px}
+.flow ul li+li::before{height:calc(100% + 30px)}
+.flow ul b{font-size:15.5px}
+.flow ul svg{width:22px;height:22px;flex:none;fill:currentColor}
+.flow .a{background:var(--blue2);color:#0846c4}
 .flow .m{background:var(--orange2);color:var(--orange)}
-@media(max-width:600px){.flow li{grid-template-columns:32px minmax(0,1fr)}}
-.cap{font-size:14px;color:var(--mut);margin-top:-10px}
+@media(min-width:640px){.flow ul li{justify-content:flex-start}}
+@media(max-width:600px){.flow,.post .flow{padding:22px 18px 24px}.flow>li{gap:0 14px}.flow ul{padding-left:58px}.flow ul li::before{width:35px}}
+.cap{font-size:14px;color:var(--mut);margin-top:-8px}
 
 /* facts + morale */
 .facts{list-style:none;padding:0;margin:0}
@@ -194,7 +204,6 @@ details.ask>summary::before{content:"+";font-size:18px;line-height:1;color:var(-
 details.ask[open]>summary::before{content:"\2212"}
 details.ask>summary:hover{border-color:var(--navy)}
 details.ask .fb{margin-top:12px}
-.post .flow{padding:0}
 
 .icnbtn{width:40px;height:40px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--navy);display:grid;place-items:center;cursor:pointer}
 .icnbtn svg{width:18px;height:18px}
