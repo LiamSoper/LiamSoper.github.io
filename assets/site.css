@@ -290,7 +290,7 @@ details.ask .fb{margin-top:12px}
 .fnote{margin:22px 0 0;font-size:14px;color:var(--mut)}
 
 /* photo credit, bottom left of the hero */
-.pcred{position:absolute;z-index:1;left:calc(max(20px,4vw) + max(0px,(100vw - 1120px)/2));bottom:24px;margin:0;font-size:11.5px;line-height:1.3;color:rgb(255 255 255/.78)}
+.pcred{position:absolute;z-index:1;left:calc(max(20px,4vw) + max(0px,(100% - 1120px)/2));bottom:24px;margin:0;font-size:11.5px;line-height:1.3;color:rgb(255 255 255/.78)}
 .pcred a{color:inherit;text-decoration:underline;text-decoration-color:rgb(255 255 255/.4);text-underline-offset:3px}
 .pcred a:hover{color:#fff}
 @media(max-width:760px){.pcred{left:16px;bottom:16px;font-size:10px;white-space:nowrap;color:rgb(255 255 255/.9);text-shadow:0 1px 3px rgb(0 0 0/.7)}}
