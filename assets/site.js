@@ -21,7 +21,7 @@ document.querySelectorAll('form[data-fb]').forEach(f => {
       name: val('name').trim(), email: val('email').trim(), website: val('website')};
     let ok = false;
     try {
-      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 12000);
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 30000);
       const r = await fetch(SEND_URL, {method: 'POST', body: JSON.stringify(payload), signal: ctl.signal});
       clearTimeout(t); ok = !!(await r.json()).ok;
     } catch (x) { ok = false; }
@@ -130,5 +130,17 @@ if (rg) {
     document.querySelectorAll('.rsw button').forEach(b => b.setAttribute('aria-pressed', 'true')); drawWeek();
   });
   drawWeek();
+}
+
+/* Yumi in the corner: tap her for the feedback card; "Let her nap" hides her until the next visit */
+const yu = document.getElementById('yumi'), yb = document.getElementById('ybtn'), yc = document.getElementById('ycard');
+if (yu) {
+  try { if (sessionStorage.getItem('yumi-nap')) yu.hidden = true; } catch (e) {}
+  const show = open => { yc.hidden = !open; yb.setAttribute('aria-expanded', open); };
+  yb.addEventListener('click', () => show(yc.hidden));
+  document.getElementById('ynap').addEventListener('click', () => { yu.hidden = true; try { sessionStorage.setItem('yumi-nap', '1'); } catch (e) {} });
+  yc.querySelector('[data-open-fix]').addEventListener('click', () => show(false));
+  addEventListener('click', e => { if (!yc.hidden && !yu.contains(e.target)) show(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !yc.hidden) { show(false); yb.focus(); } });
 }
 }
