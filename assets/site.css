@@ -290,11 +290,6 @@ details.ask .fb{margin-top:12px}
 .fnote{margin:22px 0 0;font-size:14px;color:var(--mut)}
 
 /* photo credit, bottom left of the hero */
-.pcred{position:absolute;z-index:1;left:calc(max(20px,4vw) + max(0px,(100% - 1120px)/2));bottom:24px;margin:0;font-size:11.5px;line-height:1.3;color:rgb(255 255 255/.78)}
-.pcred a{color:inherit;text-decoration:underline;text-decoration-color:rgb(255 255 255/.4);text-underline-offset:3px}
-.pcred a:hover{color:#fff}
-@media(max-width:760px){.pcred{left:16px;bottom:16px;font-size:10px;white-space:nowrap;color:rgb(255 255 255/.9);text-shadow:0 1px 3px rgb(0 0 0/.7)}}
-@media(max-width:380px){.pcred{bottom:92px}}
 @media(max-width:400px){.ft a[href^="mailto"]:not([aria-label]){font-size:14px;overflow-wrap:anywhere}}
 /* hero, layout A: one headline, one button, one link */
 .htxt{max-width:470px}
@@ -308,4 +303,10 @@ details.ask .fb{margin-top:12px}
 @media(max-width:760px){.hin{padding-top:142px}.hero .ctas{margin-top:22px}}
 @media(max-width:760px){.hero{margin-top:-111px}.hin{padding-top:145px}}
 @media(max-width:380px){.hd .wrap{padding-inline:16px}.hd .brand{font-size:15px;gap:8px}.hd .btn{padding:0 13px;font-size:14px}.hd .btn svg{display:none}.nav a{padding:8px 9px;font-size:15px}}
-@media(min-width:356px) and (max-width:380px){.pcred{bottom:16px}}
+/* photo credit: a small caption right under the photo, like a magazine */
+.pcred{margin:0 auto;padding-top:8px;text-align:right;font-size:12px;line-height:1.4;color:var(--mut)}
+.pcred a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+.pcred a:hover{color:var(--ink);border-color:currentColor}
+@media(max-width:760px){.pcred{font-size:11px;padding-top:6px}}
+.pcred+.sec{border-top:0}
+@media(min-width:761px){.sticker{right:calc(max(20px,4vw) + max(0px,(100% - 1120px)/2))}}
