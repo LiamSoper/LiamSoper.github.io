@@ -132,13 +132,51 @@ if (rg) {
   drawWeek();
 }
 
-/* Yumi in the corner: tap her for the feedback card; "Let her nap" hides her until the next visit */
+/* Yumi in the corner: tap her for the feedback card. "Let her nap" puts her to sleep until the next visit,
+   and a bag of treats appears at the very bottom of the page. Shake it and she comes back. */
 const yu = document.getElementById('yumi'), yb = document.getElementById('ybtn'), yc = document.getElementById('ycard');
 if (yu) {
-  try { if (sessionStorage.getItem('yumi-nap')) yu.hidden = true; } catch (e) {}
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const note = on => { try { on ? sessionStorage.setItem('yumi-nap', '1') : sessionStorage.removeItem('yumi-nap'); } catch (e) {} };
   const show = open => { yc.hidden = !open; yb.setAttribute('aria-expanded', open); };
-  yb.addEventListener('click', () => show(yc.hidden));
-  document.getElementById('ynap').addEventListener('click', () => { yu.hidden = true; try { sessionStorage.setItem('yumi-nap', '1'); } catch (e) {} });
+  const eye = (x, y) => `<ellipse class="lid" cx="${x}" cy="${y}" rx="19" ry="18"/><path class="lash" d="M${x - 15} ${y + 2}q15 12 30 0"/>`;
+  yb.insertAdjacentHTML('beforeend', `<svg class="yeyes" viewBox="0 0 264 336" aria-hidden="true">${eye(88.5, 161)}${eye(176.5, 165)}</svg>`);
+  yu.insertAdjacentHTML('beforeend', '<span class="zz" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span>');
+
+  const bag = document.createElement('button');
+  bag.type = 'button'; bag.className = 'treats'; bag.hidden = true; bag.setAttribute('aria-label', 'Wake Yumi: shake the treats');
+  bag.innerHTML = `<span>Wake Yumi</span><svg viewBox="0 0 48 56" aria-hidden="true">
+    <g class="bits"><circle cx="17" cy="9" r="2.6"/><circle cx="24" cy="7" r="3"/><circle cx="31" cy="9" r="2.6"/><circle cx="27" cy="10" r="2.2"/></g>
+    <path class="bg1" d="M9 12l3.75 3L16.5 12l3.75 3L24 12l3.75 3L31.5 12l3.75 3L39 12l2 37a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4z"/>
+    <path class="bg2" d="M8.6 20h30.8"/>
+    <path class="fish" d="M12.5 36c4-6.5 13-7.5 18.5-1.2l5-4.3c-.8 3.7-.8 7.3 0 11l-5-4.3C25.5 43.5 16.5 42.5 12.5 36z"/><circle class="fe" cx="18.5" cy="34.8" r="1.4"/></svg>`;
+  const foot = document.querySelector('.ft'); if (foot) foot.append(bag);
+
+  let busy = false;
+  const asleep = () => { yu.hidden = true; yu.classList.remove('sleepy'); bag.hidden = false; busy = false; };
+  const nap = e => {
+    if (busy) return;
+    show(false); note(true);
+    const keys = e && e.detail === 0; // started from the keyboard: leave focus on the treats
+    if (still.matches) { asleep(); if (keys) bag.focus({preventScroll: true}); return; }
+    busy = true; yu.classList.add('sleepy');
+    setTimeout(() => { asleep(); if (keys) bag.focus({preventScroll: true}); }, 4400);
+  };
+  const wake = e => {
+    if (busy) return;
+    note(false);
+    const keys = e.detail === 0;
+    const up = () => { bag.hidden = true; bag.classList.remove('shake', 'gone'); yu.classList.remove('waking'); busy = false; if (keys) yb.focus(); };
+    if (still.matches) { yu.hidden = false; up(); return; }
+    busy = true; bag.classList.add('shake');
+    setTimeout(() => { yu.hidden = false; yu.classList.add('waking'); bag.classList.add('gone'); }, 850);
+    setTimeout(up, 2350);
+  };
+  let was = null; try { was = sessionStorage.getItem('yumi-nap'); } catch (e) {}
+  if (was) asleep();
+  yb.addEventListener('click', () => { if (!busy) show(yc.hidden); });
+  document.getElementById('ynap').addEventListener('click', nap);
+  bag.addEventListener('click', wake);
   yc.querySelector('[data-open-fix]').addEventListener('click', () => show(false));
   addEventListener('click', e => { if (!yc.hidden && !yu.contains(e.target)) show(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !yc.hidden) { show(false); yb.focus(); } });
