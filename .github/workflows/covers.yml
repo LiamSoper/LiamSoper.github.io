@@ -31,12 +31,17 @@ jobs:
               try:
                   if 'favicon' in c:
                       data = get('https://www.google.com/s2/favicons?sz=' + str(c.get('sz', 128)) + '&domain=' + urllib.parse.quote(c['favicon']))
-                  elif 'openlibrary' in c:
-                      docs = json.loads(get('https://openlibrary.org/search.json?limit=10&fields=title,author_name,cover_i&' + urllib.parse.urlencode(c['openlibrary'])))['docs']
-                      hit = next((r for r in docs if r.get('cover_i') and c.get('match', '').lower() in r['title'].lower()), None)
-                      if not hit:
-                          print('no match for', c['key']); continue
-                      data = get(f"https://covers.openlibrary.org/b/id/{hit['cover_i']}-L.jpg")
+                  elif 'isbn' in c:
+                      data = b''
+                      for u in (f"https://covers.openlibrary.org/b/isbn/{c['isbn']}-L.jpg?default=false", f"https://m.media-amazon.com/images/P/{c['isbn']}.01.LZZZZZZZ.jpg"):
+                          try:
+                              data = get(u)
+                          except Exception as e:
+                              print('skip', u, e)
+                          if len(data) > 5000:
+                              break
+                      if len(data) <= 5000:
+                          print('no cover for', c['key']); continue
                   else:
                       if 'lookup' in c:
                           res = json.loads(get(f"https://itunes.apple.com/lookup?id={c['lookup']}&country=us"))['results']

@@ -69,18 +69,6 @@
   "favicon": "internationalintrigue.io"
  },
  {
-  "key": "news-thedailyupside.com",
-  "favicon": "thedailyupside.com"
- },
- {
-  "key": "news-fs.blog",
-  "favicon": "fs.blog"
- },
- {
-  "key": "news-stratechery.com",
-  "favicon": "stratechery.com"
- },
- {
   "key": "book-seventh-sense",
   "search": "The Seventh Sense Joshua Cooper Ramo",
   "match": "seventh sense"
@@ -97,10 +85,7 @@
  },
  {
   "key": "book-product-book",
-  "match": "product book",
-  "openlibrary": {
-   "title": "The Product Book How to Become a Great Product Manager"
-  }
+  "isbn": "0998973815"
  },
  {
   "key": "pod-acquired",
@@ -111,11 +96,6 @@
   "key": "pod-dwarkesh",
   "lookup": 1516093381,
   "match": "dwarkesh"
- },
- {
-  "key": "hd-internationalintrigue.io",
-  "favicon": "internationalintrigue.io",
-  "sz": 256
  },
  {
   "key": "hd-thedailyupside.com",
