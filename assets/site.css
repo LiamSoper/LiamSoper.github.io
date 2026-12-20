@@ -435,3 +435,10 @@ h2+.books{margin-top:24px}h2+.recs.big{margin-top:8px}
 @media(max-width:1000px){.books{grid-template-columns:minmax(0,1fr)}.albs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.books>li:not(.rnow){grid-template-columns:116px minmax(0,1fr);gap:18px}.books{gap:36px}.albs{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}.recs.big .lg{gap:16px}.recs.big .lg .art{width:112px;height:112px}.recs.big .lg .art.fav img{inset:22px;width:66px;height:66px}}
 @media(prefers-reduced-motion:reduce){.alb:hover .art{transform:none}}
+
+/* booking buttons: outline, so they don't compete with the writing */
+.btn.cta,.home.solid .hd .btn.cta{background:transparent;border:1.5px solid #c4c7cc;color:var(--navy)}
+.btn.cta:hover,.home.solid .hd .btn.cta:hover{background:var(--soft);border-color:var(--navy)}
+.home:not(.solid) .hd .btn.cta,.hero .btn.cta.big{background:rgb(255 255 255/.1);border:1px solid rgb(255 255 255/.45);color:#fff}
+.home:not(.solid) .hd .btn.cta:hover,.hero .btn.cta.big:hover{background:rgb(255 255 255/.2);border-color:rgb(255 255 255/.75)}
+.hero .btn.cta.big{padding:0 22px}.btn.cta.big .arr{display:none}
