@@ -97,8 +97,10 @@
  },
  {
   "key": "book-product-book",
-  "search": "Product Book How to Become a Great Product Manager",
-  "match": "product book"
+  "match": "product book",
+  "openlibrary": {
+   "title": "The Product Book How to Become a Great Product Manager"
+  }
  },
  {
   "key": "pod-acquired",
