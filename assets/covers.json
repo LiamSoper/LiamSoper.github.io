@@ -79,5 +79,35 @@
  {
   "key": "news-stratechery.com",
   "favicon": "stratechery.com"
+ },
+ {
+  "key": "book-seventh-sense",
+  "search": "The Seventh Sense Joshua Cooper Ramo",
+  "match": "seventh sense"
+ },
+ {
+  "key": "book-mastery-of-self",
+  "search": "The Mastery of Self don Miguel Ruiz Jr",
+  "match": "mastery of self"
+ },
+ {
+  "key": "book-never-split",
+  "search": "Never Split the Difference Chris Voss",
+  "match": "never split the difference"
+ },
+ {
+  "key": "book-product-book",
+  "search": "The Product Book Product School",
+  "match": "product book"
+ },
+ {
+  "key": "pod-acquired",
+  "lookup": 1050462261,
+  "match": "acquired"
+ },
+ {
+  "key": "pod-dwarkesh",
+  "lookup": 1516093381,
+  "match": "dwarkesh"
  }
 ]
