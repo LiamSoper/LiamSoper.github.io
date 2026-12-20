@@ -97,7 +97,7 @@
  },
  {
   "key": "book-product-book",
-  "search": "The Product Book Product School",
+  "search": "Product Book How to Become a Great Product Manager",
   "match": "product book"
  },
  {
@@ -109,5 +109,25 @@
   "key": "pod-dwarkesh",
   "lookup": 1516093381,
   "match": "dwarkesh"
+ },
+ {
+  "key": "hd-internationalintrigue.io",
+  "favicon": "internationalintrigue.io",
+  "sz": 256
+ },
+ {
+  "key": "hd-thedailyupside.com",
+  "favicon": "thedailyupside.com",
+  "sz": 256
+ },
+ {
+  "key": "hd-fs.blog",
+  "favicon": "fs.blog",
+  "sz": 256
+ },
+ {
+  "key": "hd-stratechery.com",
+  "favicon": "stratechery.com",
+  "sz": 256
  }
 ]

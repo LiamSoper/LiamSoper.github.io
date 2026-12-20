@@ -30,7 +30,7 @@ jobs:
                   continue
               try:
                   if 'favicon' in c:
-                      data = get('https://www.google.com/s2/favicons?sz=128&domain=' + urllib.parse.quote(c['favicon']))
+                      data = get('https://www.google.com/s2/favicons?sz=' + str(c.get('sz', 128)) + '&domain=' + urllib.parse.quote(c['favicon']))
                   else:
                       if 'lookup' in c:
                           res = json.loads(get(f"https://itunes.apple.com/lookup?id={c['lookup']}&country=us"))['results']
