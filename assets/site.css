@@ -408,3 +408,30 @@ details.ask .fb{margin-top:12px}
 #fixdlg h3{font-size:19px;padding-right:40px}#fixdlg .btn{justify-self:start}
 #fixdlg .opt{font-size:14px;padding:0 15px}#fixdlg .ok{padding-right:44px}
 #fixdlg .fb>.hp{position:absolute}
+
+/* recs: art first. Books with takeaways, an album wall, bigger newsletter and podcast tiles */
+h2+.books{margin-top:24px}h2+.recs.big{margin-top:8px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.books{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 48px;align-items:start}
+.books>li:not(.rnow){display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:start}
+.books .art{width:100%;aspect-ratio:2/3;border-radius:8px;box-shadow:0 18px 34px -18px rgb(15 23 41/.5)}
+.books .art::before,.albs .art::before{font-size:28px}
+.books b{display:block;color:var(--navy);font:600 21px/1.25 var(--serif)}
+.by{display:block;color:var(--mut);font-size:15px}
+.books p{margin:12px 0 8px;font-size:16.5px;line-height:1.5}
+.books summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none;font-weight:600;font-size:15px;color:var(--blue)}
+.books summary::-webkit-details-marker{display:none}
+.books summary::before{content:"+";font-size:19px;line-height:1;width:12px}.books details[open]>summary::before{content:"\2212"}
+.books ol{margin:4px 0 0;padding:0 0 0 22px;font-size:15.5px;line-height:1.5}.books ol li{padding:5px 0 5px 4px}.books ol li::marker{color:var(--mut);font-weight:600}
+.books .rnow h3{margin:0 0 14px;font:600 21px/1.25 var(--serif);color:var(--navy)}
+.books .rnow ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,150px));gap:22px}
+.books .rnow b{font-size:17px;margin-top:12px}
+.albs{grid-template-columns:repeat(5,minmax(0,1fr));gap:32px 22px}
+.alb{align-content:start;font-size:16px}.alb .art{border-radius:14px;margin-bottom:8px}.alb .nt{margin-top:4px}
+.recs.big .lg{gap:20px;padding:16px 0}
+.recs.big .lg .art{width:128px;height:128px;border-radius:18px}
+.recs.big .lg .art.fav img{inset:24px;width:78px;height:78px}
+.art.fav::before{content:none}
+@media(max-width:1000px){.books{grid-template-columns:minmax(0,1fr)}.albs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.books>li:not(.rnow){grid-template-columns:116px minmax(0,1fr);gap:18px}.books{gap:36px}.albs{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}.recs.big .lg{gap:16px}.recs.big .lg .art{width:112px;height:112px}.recs.big .lg .art.fav img{inset:22px;width:66px;height:66px}}
+@media(prefers-reduced-motion:reduce){.alb:hover .art{transform:none}}
