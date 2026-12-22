@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My calendar has rules now. Why I built my own scheduling link. | Liam Soper</title>
 <meta name="claude:search" content="Personal website of a Boston builder: home page with portrait and headline, writing, projects, an about page with a cat photo strip, and recommendations. Clean white pages, navy serif headings and one blue accent.">
-<meta name="description" content="Scheduling tools are good products. They just didn&#x27;t know me. So I built my own, and my first tester broke it in ten minutes.">
+<meta name="description" content="Scheduling apps never felt quite right to me. They didn&#x27;t know how I operate or what matters most. So I built my own. It was harder than it looks, and my first tester broke it in ten minutes.">
 <meta property="og:title" content="My calendar has rules now. Why I built my own scheduling link. | Liam Soper">
-<meta property="og:description" content="Scheduling tools are good products. They just didn&#x27;t know me. So I built my own, and my first tester broke it in ten minutes.">
+<meta property="og:description" content="Scheduling apps never felt quite right to me. They didn&#x27;t know how I operate or what matters most. So I built my own. It was harder than it looks, and my first tester broke it in ten minutes.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://liamsoper.com/assets/og-home.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -17,6 +17,23 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css?v=c1fcbaa6">
+<style>.post .tl{list-style:none;margin:22px 0 32px;padding:26px 16px 22px;background:var(--card);border:1px solid var(--line);border-radius:22px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.post .tl li{margin:0;position:relative;text-align:center}
+.post .tl li:not(:first-child)::before{content:"";position:absolute;top:21px;left:calc(-50% - 8px);width:calc(100% + 8px);height:3px;border-radius:2px;background:var(--c);opacity:.45}
+.post .tl .dot{position:relative;z-index:1;width:44px;height:44px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;box-shadow:0 0 0 5px var(--card)}
+.post .tl .dot svg{width:22px;height:22px}
+.post .tl .when{display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--t)}
+.post .tl .what{display:block;margin-top:3px;font-size:14px;line-height:1.35;color:var(--ink)}
+.post .tl .cur .dot{box-shadow:0 0 0 4px #f6dcc6,0 0 0 9px var(--card)}
+.post .tl .cur .what{font-weight:650}
+@media (max-width:640px){.post .tl{grid-template-columns:1fr;gap:0;padding:20px 18px 6px}
+.post .tl li{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;text-align:left;padding-bottom:16px;align-content:start}
+.post .tl li:not(:first-child)::before{display:none}
+.post .tl li:not(:last-child)::after{content:"";position:absolute;left:20.5px;top:44px;bottom:0;width:3px;border-radius:2px;background:var(--c);opacity:.45}
+.post .tl .dot{grid-row:1/3;margin:0;box-shadow:none}.post .tl .cur .dot{width:44px;height:44px;margin:0;box-shadow:0 0 0 4px #f6dcc6}
+.post .tl .when{align-self:end;padding-top:3px}.post .tl .what{margin-top:1px}}
+.post .yumi-link{display:inline-flex;align-items:center;gap:6px;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.post .yumi-link img{width:22px;height:22px;object-fit:contain}</style>
 </head>
 <body data-root="../../">
 <header class="hd"><div class="wrap">
@@ -27,21 +44,36 @@
 </div></header>
 <main>
 <article class="page"><div class="wrap narrow">
-<p class="meta"><span class="chip">Building</span><span>December 2026</span><span>3 min read</span></p>
+<p class="meta"><span class="chip">Building</span><span>December 2026</span><span>4 min read</span></p>
 <h1 style="font-size:clamp(34px,5vw,52px)">My calendar has rules now. Why I built my own scheduling link.</h1>
-<p class="dek">Scheduling tools are good products. They just didn't know me. So I built my own, and my first tester broke it in ten minutes.</p>
+<p class="dek">Scheduling apps never felt quite right to me. They didn't know how I operate or what matters most. So I built my own. It was harder than it looks, and my first tester broke it in ten minutes.</p>
 <div class="byline"><img src="../../assets/img/liam-avatar.jpg" alt=""><div><b>Liam Soper</b>Boston</div></div>
 <div class="post">
-<p>I used a popular scheduling app for months. It worked the way a rental car works. It got people onto my calendar, but it never knew me. It couldn't tell which of my blocked-off times were flexible, and every change meant digging through menus, sub-menus and settings for the settings.</p>
-<p>My weeks don't look the same twice. Some weeks I want three networking calls. Some weeks I want zero so I can build. Work, my fiancée's schedule, our shared plans and Thursday nights at Venture Caf&eacute; all have opinions about when I'm free. Not everyone follows the same schedule every week, and most tools assume you do.</p>
+<p>I kept running into the same problem. I wasn't as consistent as I wanted to be about following up with people, in my personal life and at work. I tried a few calendar apps, and none of them got what my priorities actually were. The menus took forever, and I'm not a robot. My weeks never look the same, and sometimes I have to pivot fast.</p>
+<p>Then someone asked me straight up if I had a booking link. I didn't, not one I liked. It was right in front of my face, so I built one.</p>
+
+<h2>What I tried first</h2>
+<p>Google Calendar is still the base of all of this, and it's great for a weekly planning session. But it couldn't tell which meetings mattered more than others, and my recurring stuff never quite fit.</p>
+<p>Notion Calendar pulled my tasks onto my calendar, which sounded great. In practice it got messy and became one more inbox to clean up.</p>
+<p>Cal.com was a step in the right direction. I spent an hour setting it up, and it still didn't meet my standards: too many menus, and not enough say in what mattered to me. It turned into more friction than just texting people my availability myself.</p>
+<p>Using it felt like driving a rental car &#x1F697; There's a lot of setup and paperwork, it never drives quite like you're used to, and you're always a little worried you'll break something.</p>
+<p>For the record, here's my whole calendar history:</p>
+<ol class="tl" aria-label="Calendars I've used, from high school to now"><li style="--c:#8a8f99;--t:#5a606b"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h6M9.5 15.5h6"/></svg></span><span class="when">High school</span><span class="what">Paper planner</span></li><li style="--c:#7b8fb8;--t:#4a6190"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="when">College</span><span class="what">Google Calendar + paper</span></li><li style="--c:#5b7fd0;--t:#3a62b8"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg></span><span class="when">After college</span><span class="what">Google Calendar, some Outlook</span></li><li style="--c:#3f6fd6;--t:#2f5ccd"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="13" height="18" rx="2"/><path d="M6 7H4M6 12H4M6 17H4M10 8h5M10 12h5"/></svg></span><span class="when">Later</span><span class="what">Notion Calendar + Perplexity</span></li><li style="--c:#2f5fd0;--t:#2453c4"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span><span class="when">Recently</span><span class="what">Google Calendar + Claude</span></li><li class="cur" style="--c:#d9772b;--t:#a8510f"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"/></svg></span><span class="when">Now</span><span class="what">My own booking tool</span></li></ol>
+
+<h2>My weeks don't look the same twice</h2>
+<p>A messy week for me might be three networking events, friends on two or three nights, a coffee chat or two in different parts of the city, wedding planning with my fianc&eacute;e, and lunch with my parents. Add pickup games and rec leagues when I'm playing.</p>
+<p>We also share one car, so my week gets built around hers too: her music and her sports, on top of her own work. And some weeks my work piles up, usually around sales teams' quarterly deadlines, and it just has to get done.</p>
+<p>Not all of that time works the same way, either. A coffee chat has a set length, and we both know it going in. If we're both happy to run over, great. But I'm not going to cut my parents off in the middle of lunch to say I have to go.</p>
 <p>So I wrote down the rules I wanted:</p>
 <ul>
 <li>Video and phone calls confirm themselves if the time is still open.</li>
 <li>Coffee and in-person networking wait for my yes.</li>
-<li>No more than three networking calls a week, so building time stays protected.</li>
+<li>No more than three networking calls a week. If networking fills my week, it eats the time for family, friends and building.</li>
+<li>At least 24 hours' notice, so nobody books me for an hour from now.</li>
 <li>Work always comes first. The page only shows open times, never why I'm busy.</li>
-<li>Simple enough for friends and family who don't want to learn a new app.</li>
+<li>Simple enough for my less tech-savvy parents, and anyone else who doesn't want to learn a new app.</li>
 </ul>
+<p>There's no button yet that says &ldquo;make time for family.&rdquo; But seeing my whole week in one place, with networking capped, is what makes room for the people who come first. My go-to line: if you fail to plan, you plan to fail.</p>
 
 <section class="rules" id="rules" aria-labelledby="rulesh">
 <h3 id="rulesh">Play with the rules</h3>
@@ -56,8 +88,8 @@
 <div class="rgrid" id="rgrid"></div>
 <div class="rfoot"><p id="rsay" aria-live="polite"></p><button type="button" class="rreset" id="rreset">Start over</button></div>
 </section>
-<p>And one thing I've never seen a scheduling tool show: how much time it saved me compared to the usual back and forth.</p>
-<p>Time is the one thing I can't make more of. If a tool gives me back an hour a week, that's an hour I get to spend with my fiancée, my family and my friends, or on the next thing I want to build.</p>
+<p>What I really get out of it is peace of mind. I'm not worried things will fall through the cracks. When a holiday week looks different, I don't dig through a dashboard of menus and sub-menus. I have a short conversation with it and adjust. And I'm not apologizing and rebooking with people three times.</p>
+<p>That matters to me because balance is one of my core values: taking care of myself, my family, my friends, my fianc&eacute;e, my work and my side projects. Trusting my tools to hold the schedule is how I keep that balance and avoid burning out.</p>
 
 <h2>What I built</h2>
 <ol class="flow" aria-label="How a booking flows">
@@ -69,28 +101,31 @@
 <ul><li class="a"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M192,72V184a16,16,0,0,1-16,16H32a16,16,0,0,1-16-16V72A16,16,0,0,1,32,56H176A16,16,0,0,1,192,72Zm58,.25a8.23,8.23,0,0,0-6.63,1.22L209.78,95.86A4,4,0,0,0,208,99.19v57.62a4,4,0,0,0,1.78,3.33l33.78,22.52a8,8,0,0,0,8.58.19,8.33,8.33,0,0,0,3.86-7.17V80A8,8,0,0,0,250,72.25Z"/></svg><div><b>Video or phone</b>Sent automatically</div></li><li class="m"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M208,80H32a8,8,0,0,0-8,8v48a96.3,96.3,0,0,0,32.54,72H32a8,8,0,0,0,0,16H208a8,8,0,0,0,0-16H183.46a96.59,96.59,0,0,0,27-40.09A40,40,0,0,0,248,128v-8A40,40,0,0,0,208,80Zm24,48a24,24,0,0,1-17.2,23,95.78,95.78,0,0,0,1.2-15V97.38A24,24,0,0,1,232,120ZM112,56V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0Zm32,0V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0ZM80,56V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0Z"/></svg><div><b>Coffee or in person</b>I approve first</div></li></ul></li>
 </ol>
 <p class="cap">The check happens the moment you book, so two people can't grab the same time.</p>
-<p>The interface was the easiest part. I described what I wanted, Claude built it, and I kept pushing on details until it felt right.</p>
-<p>The hard part was everything around it: moving from a page inside an AI app to my own website, buying a domain, figuring out DNS, and doing a lot more in GitHub than I ever had. The first version also had the AI tool's name right there on the page. Nothing against the tool, but it's hard to feel like a product is yours when someone else's name is on it.</p>
+<p>The interface was the easiest part. I described what I wanted, Claude built it, and I kept pushing on details. I also fact-checked it, read through the code, and changed things to make it friendlier to use.</p>
+<p>The hard part was turning a page inside an AI app into something that felt personal and fast. That meant my own website so it loads quickly, a domain, DNS settings, a lot more GitHub than I'd ever done, and a lot of holes and errors to fix.</p>
+<p>The first version also had the AI tool's name on the page. Anyone can build a basic calendar app in two minutes now, and I didn't want mine to look like that. I wanted it to have some personality, and to show I'd thought about the person on the other end.</p>
 
 <h2>What broke</h2>
-<p>I asked my fiancée to try it. She found the three biggest problems in about ten minutes.</p>
+<p>I asked my fianc&eacute;e to try it. She was very kind about it, and she still found the biggest problems in about ten minutes.</p>
 <ol>
-<li><b>The request button opened Outlook.</b> On her laptop, booking a time meant switching apps. You should never make someone open another app to ask for a meeting. Now it's one click and done.</li>
-<li><b>Dark mode was the default, and it didn't look great.</b> Fixed, and then I redesigned the whole thing anyway.</li>
-<li><b>It looked like a generic AI website.</b> Fair. I'd still rather put out something generic than not build it at all.</li>
+<li><b>The request button opened Outlook.</b> She didn't want to use Outlook, so she ended up copying and pasting an email over to me. We certainly couldn't have that, since it would waste the time of anyone who tried it. Now it's one click.</li>
+<li><b>The colors were hard to read.</b> Dark mode was the default, and it didn't look great. I changed the colors, the fonts and the links.</li>
+<li><b>Some buttons didn't work.</b> We went back and fixed them one by one.</li>
+<li><b>It looked like a generic AI website.</b> I'd still rather put out something generic than not build anything at all.</li>
 </ol>
-<p>One limit took longer. At first, bookings got processed once an hour, so a video call invite could take up to an hour to show up. Now my calendar gets checked the moment someone books, and the invite goes out right away.</p>
+<p>Bookings also used to get processed once an hour, so a video call invite could take up to an hour to show up. Now video and phone invites go out as soon as someone books. Coffee still waits for my yes.</p>
+<p>My favorite addition since then is the time zone picker. I have friends in India, Thailand and Australia, and I've picked the wrong time more than once. It saves a lot of hassle.</p>
 
 <h2>What I'd tell someone else</h2>
 <ul>
-<li><b>Test every option yourself, then hand it to one real person on day one.</b> They'll find what you can't.</li>
-<li><b>Pick the three features that matter and be great at those.</b> Basics first, niche later.</li>
-<li><b>It's easier to start than you think.</b> It doesn't have to be perfect, and you don't have to reinvent the wheel. Try the tools that exist, notice where they fall flat, and build for that gap.</li>
+<li><b>Just build it, and ship it.</b> I sat on this for a week longer than I planned. Perfection is a myth, and an unhealthy one. It keeps you from the feedback you actually need: what works and what doesn't.</li>
+<li><b>Make it yours.</b> Move fast, but put in your full effort. A friend read the first version of this post and told me it sounded like AI. He was right, so I rewrote it.</li>
+<li><b>Start with what exists, then hand it to someone.</b> Try the tools already out there, notice where they fall flat, and build for that gap. Test every option yourself, then watch one real person use it on day one.</li>
 </ul>
-<p>What's next: a booking link for friends and family, a way for a group to pick one time together, and eventually a version you can just ask, like a chat.</p>
+<p>What's next: a booking link for friends and family, a way for a group to pick one time together, a version you can just ask, like a chat, and some real numbers on how fast it books and how much back and forth it saves.</p>
 
 <h2>Try it</h2>
-<p>If you want to talk product, AI or philosophy, <a href="../../meet/">grab a time at liamsoper.com/meet</a>. And if something breaks, tell me. That's kind of the point.</p>
+<p>If you want to talk product, AI or philosophy, <a href="../../meet/">grab a time at liamsoper.com/meet</a>. And if something breaks, tell me, or <button type="button" class="yumi-link" data-call-yumi><img src="../../assets/img/yumi-sticker.webp?v=c1fcbaa6" alt="" width="22" height="22">tell Yumi. She runs quality control around here.</button></p>
 </div>
 <form class="fb" data-fb="post" data-need="Pick an answer or add a note." novalidate><h3>Was this useful?</h3><div class="row" role="group" aria-label="Was this useful?"><button type="button" class="opt" data-v="Yes" aria-pressed="false">Yes</button><button type="button" class="opt" data-v="Not really" aria-pressed="false">Not really</button></div><label class="more-q">What would make it better? (optional)<textarea name="message"></textarea></label><label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><button class="btn" type="submit">Send</button><p class="err" hidden></p></form>
 </div></article>
@@ -108,5 +143,6 @@
 </dialog>
 <dialog id="srch" aria-label="Search"><div class="sbox"><input id="sq" type="search" placeholder="Search posts and pages" autocomplete="off" aria-label="Search"><button class="x" type="button" data-close-s aria-label="Close">&times;</button></div><ul id="sres" class="sres"></ul></dialog>
 <script src="../../assets/site.js?v=c1fcbaa6"></script>
+<script>document.querySelectorAll('[data-call-yumi]').forEach(l=>l.addEventListener('click',e=>{e.stopPropagation();const yb=document.getElementById('ybtn'),yc=document.getElementById('ycard'),bag=document.querySelector('.treats');const open=()=>{if(yc&&yc.hidden&&yb)yb.click();yb&&yb.focus()};if(bag&&!bag.hidden){bag.scrollIntoView({behavior:'smooth',block:'end'});setTimeout(()=>{bag.click();setTimeout(open,2600)},500)}else open()}))</script>
 </body>
 </html>
