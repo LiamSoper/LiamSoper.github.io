@@ -333,7 +333,7 @@ details.ask .fb{margin-top:12px}
 .ycard a{font-weight:600;font-size:14px;text-decoration:none}
 .ynap{border:0;background:none;padding:8px 0;margin-top:4px;font:500 13px/1.4 var(--sans);color:var(--mut);cursor:pointer}
 .ynap:hover{color:var(--ink);text-decoration:underline}
-@media(max-width:760px){.yumi{right:12px}.ybtn{width:66px}}
+@media(max-width:760px){.yumi{right:12px}.ybtn{width:62px;transform:translateY(26px)}.ybtn:hover,.ybtn:focus-visible,.ybtn[aria-expanded=true]{transform:translateY(8px)}}
 @media print{.yumi{display:none}}
 .yumi[hidden]{display:none}
 /* softer booking buttons: see-through over the photo, solid on light pages so the text stays readable */
