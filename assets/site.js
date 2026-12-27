@@ -136,6 +136,43 @@ if (rg) {
   drawWeek();
 }
 
+/* Yumi's photos on About: tap one to see the whole picture. Arrows, arrow keys or a swipe move through them. */
+const pics = [...document.querySelectorAll('.cgrid figure')];
+if (pics.length && window.HTMLDialogElement) {
+  const lb = document.createElement('dialog');
+  lb.className = 'lb'; lb.setAttribute('aria-label', 'Yumi photos');
+  const chev = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  lb.innerHTML = `<figure><img alt="" width="480" height="600"><figcaption aria-live="polite"></figcaption></figure>
+    <button class="lbb lbx" type="button" aria-label="Close" autofocus>${chev('M6 6l12 12M18 6L6 18')}</button>
+    <button class="lbb lbp" type="button" aria-label="Previous photo">${chev('M15 5l-7 7 7 7')}</button>
+    <button class="lbb lbn" type="button" aria-label="Next photo">${chev('M9 5l7 7-7 7')}</button>`;
+  document.body.append(lb);
+  const big = lb.querySelector('img'), cap = lb.querySelector('figcaption');
+  let at = 0, x0 = null;
+  const go = i => {
+    at = (i + pics.length) % pics.length;
+    const im = pics[at].querySelector('img');
+    big.src = im.src; big.alt = im.alt; cap.textContent = pics[at].querySelector('figcaption').textContent;
+  };
+  pics.forEach((f, i) => {
+    const im = f.querySelector('img'), b = document.createElement('button');
+    b.type = 'button'; b.className = 'zoom'; b.setAttribute('aria-label', 'View larger: ' + im.alt);
+    im.replaceWith(b); b.append(im);
+    b.addEventListener('click', () => { go(i); lb.showModal(); });
+  });
+  lb.querySelector('.lbp').addEventListener('click', () => go(at - 1));
+  lb.querySelector('.lbn').addEventListener('click', () => go(at + 1));
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('.lbx')) lb.close(); });
+  lb.addEventListener('close', () => pics[at].querySelector('.zoom').focus());
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(at - 1); if (e.key === 'ArrowRight') go(at + 1); });
+  lb.addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, {passive: true});
+  lb.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const d = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(d) > 50) go(at + (d < 0 ? 1 : -1));
+  });
+}
+
 /* Yumi in the corner: tap her for the feedback card. "Let her nap" puts her to sleep until the next visit,
    and a bag of treats appears at the very bottom of the page. Shake it and she comes back. */
 const yu = document.getElementById('yumi'), yb = document.getElementById('ybtn'), yc = document.getElementById('ycard');
