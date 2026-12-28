@@ -52,6 +52,18 @@ if (document.body.classList.contains('home')) {
   addEventListener('scroll', onScroll, {passive: true}); onScroll();
 }
 
+/* Phones: the header slides away while you scroll down and comes back as soon as you scroll up */
+const hd = document.querySelector('.hd');
+if (hd) {
+  let last = scrollY;
+  addEventListener('scroll', () => {
+    const y = Math.max(0, scrollY);
+    if (Math.abs(y - last) < 8) return;
+    hd.classList.toggle('away', y > last && y > 120); last = y;
+  }, {passive: true});
+  hd.addEventListener('focusin', () => hd.classList.remove('away'));
+}
+
 /* Search: Cmd/Ctrl+K or the header button. Index is built with the site (assets/search.json). */
 const sd = document.getElementById('srch'), sq = document.getElementById('sq'), sr = document.getElementById('sres');
 const root = document.body.dataset.root || '';
@@ -96,6 +108,8 @@ if (rg) {
     ['Sun', ['Morning', 'plans', 'Family brunch'], null]
   ];
   const on = {work: true, plans: true, thu: true, day: true, week: true};
+  const sw = [...document.querySelectorAll('.rsw [data-r]')]; /* one switch per rule, or data-r="all" for every rule at once */
+  const drawSw = () => sw.forEach(b => b.setAttribute('aria-checked', b.dataset.r === 'all' ? Object.values(on).every(Boolean) : on[b.dataset.r]));
   let booked = [];
   const say = document.getElementById('rsay');
   const state = (d, i, c) => {
@@ -121,8 +135,10 @@ if (rg) {
       : n >= 3 && on.week ? 'Three calls booked. The rest of the week is for building.'
       : n ? `${n} booked, ${open} still open.` : `${open} of ${total} times open. Tap one to book it.`;
   };
-  document.querySelectorAll('.rsw button').forEach(b => b.addEventListener('click', () => {
-    on[b.dataset.r] = !on[b.dataset.r]; b.setAttribute('aria-pressed', on[b.dataset.r]); drawWeek();
+  sw.forEach(b => b.addEventListener('click', () => {
+    const r = b.dataset.r;
+    if (r === 'all') { const v = !Object.values(on).every(Boolean); Object.keys(on).forEach(k => { on[k] = v; }); } else on[r] = !on[r];
+    drawSw(); drawWeek();
   }));
   rg.addEventListener('click', e => {
     const b = e.target.closest('[data-id]'); if (!b) return; const id = b.dataset.id;
@@ -131,7 +147,7 @@ if (rg) {
   });
   document.getElementById('rreset').addEventListener('click', () => {
     booked = []; Object.keys(on).forEach(k => { on[k] = true; });
-    document.querySelectorAll('.rsw button').forEach(b => b.setAttribute('aria-pressed', 'true')); drawWeek();
+    drawSw(); drawWeek();
   });
   drawWeek();
 }
