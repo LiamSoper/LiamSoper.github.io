@@ -472,3 +472,31 @@ h2+.books{margin-top:24px}h2+.recs.big{margin-top:8px}
 .plist span{font-size:15px;color:var(--mut)}
 @media(max-width:600px){.plist>div{padding:0}.plist dt{position:static}.plist dd{display:block}.plist span{display:block}}
 @media(min-width:761px) and (max-width:1100px){.htxt{max-width:440px}}
+
+/* home page projects: the booking rules you can play with, and the next project beside them */
+.pj{display:grid;gap:18px;align-items:start}
+.pj .pw h3{font-size:clamp(24px,2.4vw,28px)}
+.pj .rfoot p{color:var(--ink);min-height:1.6em}
+.pj .rrow b{font-family:var(--sans)}
+.plinks{display:flex;flex-wrap:wrap;gap:4px 24px}
+.plinks a{font-weight:600;font-size:16px;color:var(--navy);text-underline-offset:5px;text-decoration-thickness:1.5px;text-decoration-color:#b9bfca;padding:10px 0}
+.plinks a:hover{text-decoration-color:currentColor}
+.pj-c .pw{background:var(--navy);border-color:var(--navy);color:#fff;padding:clamp(22px,3vw,36px);gap:16px}
+.pj-c .pw h3{color:#fff;font-size:clamp(26px,2.9vw,34px);max-width:20em}
+.pj-c .rsw{margin:0}
+.pj-c .rsw button,.pj-c .rsw button[aria-checked=true]{color:#fff;font-size:18px;gap:14px}
+.pj-c .rsw button::before{width:60px;height:34px;border-radius:17px;background:radial-gradient(circle at 17px 50%,#fff 12.5px,transparent 13.5px) #667085}
+.pj-c .rsw button[aria-checked=true]::before{background-color:#2f76ff;background-image:radial-gradient(circle at 43px 50%,#fff 12.5px,transparent 13.5px)}
+.pj-c .rrow b{color:#fff}.pj-c .rrow.rh{color:#b6bfd0}
+.pj-c .rc.shut{background:#263149;color:#cdd4e1}
+.pj-c .rfoot p{color:#fff;font-size:16px}
+.pj-c .rreset{color:#fff;border-color:#4a5672}.pj-c .rreset:hover{border-color:#fff}
+.pj-c .plinks a{color:#fff;text-decoration-color:#7f8aa3}
+.pj-c :focus-visible{outline-color:#8fb8ff}
+.pj-c .pst{display:grid;gap:18px;align-content:start}
+@media(min-width:1000px){.pj-c{grid-template-columns:minmax(0,1fr) 280px;align-items:stretch}.pj-c .pw{display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px}.pj-c .pw h3{font-size:29px;line-height:1.16}.pj-c .pst{gap:26px}.pj-c .plinks{flex-direction:column}}
+.fix{display:grid;gap:8px;width:100%;margin-top:6px}
+.fix div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 10px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:14px;line-height:1.35}
+.fix div.ok{background:var(--blue2)}
+.fix span{color:var(--mut);grid-row:1/3}.fix b{font-weight:600;color:var(--navy)}
+.fix i{font-style:normal;color:var(--mut)}.fix em{font-style:normal;font-weight:600;color:var(--blue)}
