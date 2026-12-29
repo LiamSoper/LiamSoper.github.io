@@ -46,6 +46,20 @@ document.querySelectorAll('[data-open-fix]').forEach(b => b.addEventListener('cl
 document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => dlg && dlg.close()));
 if (dlg) dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
+/* Light and dark: the choice is remembered, and the booking page reads the same one */
+const tgl = document.querySelector('.tgl'), page = document.documentElement;
+const drawTheme = () => {
+  const d = page.classList.contains('dark');
+  if (tgl) tgl.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode');
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = d ? '#1a1c1f' : '#0f1729';
+};
+if (tgl) tgl.addEventListener('click', () => {
+  const d = page.classList.toggle('dark');
+  try { localStorage.setItem('meet-mode', d ? 'dark' : 'light'); } catch (e) {}
+  drawTheme(); document.dispatchEvent(new Event('themechange'));
+});
+drawTheme();
+
 /* Home: header turns solid once you scroll past the hero's top */
 if (document.body.classList.contains('home')) {
   const onScroll = () => document.body.classList.toggle('solid', scrollY > 40);

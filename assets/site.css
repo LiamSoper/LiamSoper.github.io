@@ -500,3 +500,26 @@ h2+.books{margin-top:24px}h2+.recs.big{margin-top:8px}
 .fix div.ok{background:var(--blue2)}
 .fix span{color:var(--mut);grid-row:1/3}.fix b{font-weight:600;color:var(--navy)}
 .fix i{font-style:normal;color:var(--mut)}.fix em{font-style:normal;font-weight:600;color:var(--blue)}
+
+/* light and dark: light unless the visitor picks dark. The choice is shared with the booking page (meet-mode). */
+.dark{color-scheme:dark;--bg:#25272b;--card:#32353a;--soft:#3a3e44;--ink:#f3f4f5;--mut:#c0c5cb;--line:#50555c;--navy:#f3f4f5;--blue:#8ccbff;--blue2:#23394b;--orange:#ff9a7f;--orange2:#4a2a23}
+.tgl .sun,.dark .tgl .moon{display:none}.dark .tgl .sun{display:block}
+.dark .hd,.dark .home.solid .hd{background:rgb(26 28 31/.94)}.dark .home:not(.solid) .hd{background:transparent}
+.dark .brand img{border-radius:9px;box-shadow:0 0 0 1px rgb(255 255 255/.3)}
+.dark .ft{background:#1a1c1f}
+.dark .btn{background:var(--blue);border-color:var(--blue);color:#14171a}.dark .btn:hover{background:#b5ddff;border-color:#b5ddff}
+.dark .btn.ghost,.dark .btn.cta,.dark .home.solid .hd .btn.cta{background:transparent;border-color:#7b828b;color:var(--ink)}.dark .btn.ghost:hover,.dark .btn.cta:hover,.dark .home.solid .hd .btn.cta:hover{background:var(--soft);border-color:var(--ink)}
+.dark .btn.light{background:#fff;border-color:#fff;color:#0f1729}.dark .btn.light:hover{background:#eef2f8;border-color:#eef2f8}
+.dark .home:not(.solid) .hd .btn.cta{background:rgb(255 255 255/.1);border-color:rgb(255 255 255/.45);color:#fff}
+.dark .soc a:hover,.dark .fb .opt[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#14171a}
+.dark .ycard{background:var(--card)}.dark .zz i{text-shadow:0 0 4px #1a1c1f,0 0 4px #1a1c1f}.dark .treats .fe{fill:#0f1729}
+.dark dialog:not(.lb){box-shadow:0 30px 80px -20px #000}.dark dialog:not(.lb)::backdrop{background:rgb(0 0 0/.6)}
+.dark .flow>li:not(.end)::before{background:#4b7aa0}.dark .flow ul li::before{border-color:#4b7aa0}.dark .flow .a{color:var(--blue)}.dark .end .nd{color:#14171a}
+.dark .rc.open{color:var(--blue);border-color:#4b7aa0}.dark .rc.booked{border-color:#a35f4d}
+.dark .rsw button[aria-checked=true]::before{background-color:#2f76ff}
+.dark .pj-c .pw{background:#1a1c1f;border-color:var(--line)}.dark .pj-c .rc.shut{background:var(--card);color:var(--mut)}
+.dark .art.fav{background:#fff!important}
+.dark .post .tl .when{color:color-mix(in srgb,var(--c) 50%,#fff)}.dark .post .tl .cur .dot{box-shadow:0 0 0 4px #7a4a2c,0 0 0 9px var(--card)}
+@media(max-width:640px){.dark .post .tl .cur .dot{box-shadow:0 0 0 4px #7a4a2c}}
+@media(max-width:420px){.hd .wrap{gap:8px 6px}.hd .btn{padding:0 13px}}
+@media(max-width:360px){.hd .brand img{display:none}.hd .btn{padding:0 11px}}

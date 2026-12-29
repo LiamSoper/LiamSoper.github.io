@@ -13,16 +13,18 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f1729">
+<script>{let m=null;try{m=localStorage.getItem("meet-mode")}catch(e){}if(m==="dark")document.documentElement.classList.add("dark")}</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=0c49b9fe">
+<link rel="stylesheet" href="assets/site.css?v=87f0500b">
 </head>
 <body data-root="" class="home">
 <header class="hd"><div class="wrap">
 <a class="brand" href=""><img src="assets/favicon.svg" alt="" width="36" height="36">Liam Soper</a>
 <nav class="nav" aria-label="Main"><a href="writing/">Writing</a><a href="projects/">Projects</a><a href="about/">About</a><a href="recs/">Recs</a></nav>
 <button class="icnbtn" type="button" data-search aria-label="Search the site (Cmd K)"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></button>
+<button class="icnbtn tgl" type="button" aria-label="Switch to dark mode"><svg class="moon" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg><svg class="sun" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg></button>
 <a class="btn cta" href="meet/">Book time</a>
 </div></header>
 <main>
@@ -75,7 +77,7 @@
 <form class="fb" data-fb="fix" data-note data-need="Add a line about it first." novalidate><h3 id="fixh">Help me make this better</h3><div class="row" role="group" aria-label="What kind of note is it?"><button class="opt" type="button" data-v="Something broke" aria-pressed="false">Something broke</button><button class="opt" type="button" data-v="It confused me" aria-pressed="false">It confused me</button><button class="opt" type="button" data-v="Better idea" aria-pressed="false">I have a better idea</button></div><label>What happened, or what would you change?<textarea name="message"></textarea></label><label>Your email, if you want a reply<input name="email" type="email" autocomplete="email"></label><label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><p class="err" role="alert" hidden></p><button class="btn" type="submit">Send</button></form>
 </dialog>
 <dialog id="srch" aria-label="Search"><div class="sbox"><input id="sq" type="search" placeholder="Search posts and pages" autocomplete="off" aria-label="Search"><button class="x" type="button" data-close-s aria-label="Close">&times;</button></div><ul id="sres" class="sres"></ul></dialog>
-<script src="assets/site.js?v=0c49b9fe"></script>
+<script src="assets/site.js?v=87f0500b"></script>
 <script>if(/(^|\.)liamsoper\.com$/.test(location.hostname)){var gc=document.createElement("script");gc.async=true;gc.src="https://gc.zgo.at/count.js";gc.setAttribute("data-goatcounter","https://liamsoper.goatcounter.com/count");document.body.appendChild(gc)}</script>
 </body>
 </html>
