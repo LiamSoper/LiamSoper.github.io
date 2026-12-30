@@ -47,7 +47,7 @@ document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click
 if (dlg) dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
 /* Comments under posts. They come from Liam's comments script, which checks each one before it shows up. */
-const COMMENTS_URL = 'https://script.google.com/macros/s/AKfycbwpz3dTqn2eUGlp7QfoI9ihFNTInoZhol0JnB4UJ1yWCGpnsndJUudrmyP_3fl0dj8_aw/exec', COMMENTS_ON = false;
+const COMMENTS_URL = 'https://script.google.com/macros/s/AKfycbwpz3dTqn2eUGlp7QfoI9ihFNTInoZhol0JnB4UJ1yWCGpnsndJUudrmyP_3fl0dj8_aw/exec', COMMENTS_ON = true;
 document.querySelectorAll('[data-comments]').forEach(box => {
   const send = window.commentsDemo || ((page, body) => {
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 30000);
