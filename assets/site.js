@@ -58,6 +58,14 @@ if (tgl) tgl.addEventListener('click', () => {
   try { localStorage.setItem('meet-mode', d ? 'dark' : 'light'); } catch (e) {}
   drawTheme(); document.dispatchEvent(new Event('themechange'));
 });
+/* Going back, or a second open tab, picks up a change made on another page */
+const syncTheme = () => {
+  let m = null; try { m = localStorage.getItem('meet-mode'); } catch (e) { return; }
+  if (page.classList.contains('dark') === (m === 'dark')) return;
+  page.classList.toggle('dark', m === 'dark'); drawTheme(); document.dispatchEvent(new Event('themechange'));
+};
+addEventListener('pageshow', e => { if (e.persisted) syncTheme(); });
+addEventListener('storage', e => { if (e.key === 'meet-mode') syncTheme(); });
 drawTheme();
 
 /* Home: header turns solid once you scroll past the hero's top */

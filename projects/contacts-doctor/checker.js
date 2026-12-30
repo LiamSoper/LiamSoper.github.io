@@ -50,7 +50,7 @@ if(nameChanges(L,unscramble))r.scrambled++;if(nameChanges(L,tidy))r.spaces++;
 const n=name.trim().split(/\s+/).join(" ").toLowerCase();if(n&&!n.includes("\ufffd")){if(!groups.has(n))groups.set(n,[]);groups.get(n).push(L)}}
 for(const g of groups.values()){if(g.length<2)continue;const kept=[];for(const f of g.map(facts).sort((a,b)=>b.size-a.size)){if(kept.some(k=>[...f].every(x=>k.has(x))))r.copies++;else kept.push(f)}}
 return r}
-const out=document.getElementById("out"),ROWS=[["fake","with a word saved as a phone number"],["glued","with two numbers stuck together"],["repeated","with the same number twice"],["scrambled","with scrambled letters in the name"],["spaces","with extra spaces in the name"],["copies","extra copies of someone already there"],["scraps","broken spreadsheet pieces saved as people"]];
+const out=document.getElementById("out"),ROWS=[["fake","with a word where the phone number should be"],["glued","with two numbers stuck together"],["repeated","with the same number twice"],["scrambled","with scrambled letters in the name"],["spaces","with extra spaces in the name"],["copies","extra copies of someone already there"],["scraps","broken spreadsheet pieces saved as people"]];
 const msg=(h,p)=>{out.innerHTML="<h3></h3><p class='mut'></p>";out.firstChild.textContent=h;out.lastChild.textContent=p};
 const seen=()=>{const b=out.getBoundingClientRect();if(b.top>innerHeight*.6||b.top<60)out.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
 const show=(text,who)=>{try{const r=checkUp(text),n=ROWS.filter(([k])=>r[k]).length;

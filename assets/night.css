@@ -1,4 +1,4 @@
-/* Contacts Doctor pages: full-width colour bands. Loaded after site.css, only on these pages. These pages open dark unless the visitor picked light. */
+/* Contacts Doctor pages: full-width colour bands. Loaded after site.css, only on these pages. They follow the same light or dark choice as the rest of the site. */
 .nt{--deep:#efeee9;--sky:#8ccbff;--coral:#ff7657;--on:#14171a;--m-bad:#d9482a;--m-ok:#1f7ad1;--m-out:#8a93a3;--m-out2:#566072;--serif:"Red Hat Display",system-ui,sans-serif;--sans:"Red Hat Text",system-ui,sans-serif}
 .dark .nt{--deep:#1a1c1f;--m-bad:#ff8465;--m-ok:#8ccbff;--m-out:#5b6a86;--m-out2:#c3ccdb}
 .nt h1,.nt h2,.nt h3{font-weight:800}.nt .ft{margin-top:0}
@@ -9,7 +9,7 @@
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}.duo.top{align-items:start}
 .prose{font-size:18px;line-height:1.7;padding:clamp(34px,4.5vw,60px) 0}.prose h2{font-size:clamp(26px,3vw,32px);margin:0 0 14px}.prose>:last-child,.prose .wrap>:last-child{margin-bottom:0}.prose ul{padding-left:1.3em}.prose li{margin:.4em 0}.prose .byline{margin-top:0}.prose h2:not(:first-child){margin-top:44px}
 /* first screen */
-.top1{position:relative;overflow:hidden}.top1 .wrap{position:relative}.top1 .duo{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.top1 h1{font-size:clamp(34px,4.7vw,54px);line-height:1.05;margin-top:16px}.top1 .dek{font:400 18px/1.55 var(--sans);color:var(--ink);margin-top:16px}
+.top1{--ink:#f3f4f5;--mut:#c0c5cb;--soft:#3a3e44;--navy:#f3f4f5;--m-bad:#ff8465;--m-ok:#8ccbff;--m-out:#5b6a86;--m-out2:#c3ccdb;background:#1a1c1f;color:var(--ink);position:relative;overflow:hidden}.top1 .wrap{position:relative}.top1 .duo{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.top1 h1{font-size:clamp(34px,4.7vw,54px);line-height:1.05;margin-top:16px}.top1 .dek{font:400 18px/1.55 var(--sans);color:var(--ink);margin-top:16px}
 #rain{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s;pointer-events:none}#rain.go{opacity:.3}
 #now{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;margin:20px 0;min-height:88px;line-height:1.35}#now b{font:800 30px/1.35 var(--serif);text-align:right;white-space:nowrap}#dots{display:block;width:100%}
 .pbt{display:flex;flex-wrap:wrap;gap:12px}.pbt button{font:700 16px/1.2 var(--sans);min-height:48px;padding:10px 21px;border:0;border-radius:999px;color:var(--on);cursor:pointer}#red{background:var(--coral)}#blue{background:var(--sky)}.pbt button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:3px}
