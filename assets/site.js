@@ -46,6 +46,49 @@ document.querySelectorAll('[data-open-fix]').forEach(b => b.addEventListener('cl
 document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => dlg && dlg.close()));
 if (dlg) dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
+/* Comments under posts. They come from Liam's comments script, which checks each one before it shows up. */
+const COMMENTS_URL = 'https://script.google.com/macros/s/AKfycbwpz3dTqn2eUGlp7QfoI9ihFNTInoZhol0JnB4UJ1yWCGpnsndJUudrmyP_3fl0dj8_aw/exec', COMMENTS_ON = false;
+document.querySelectorAll('[data-comments]').forEach(box => {
+  const send = window.commentsDemo || ((page, body) => {
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 30000);
+    return fetch(COMMENTS_URL + (body ? '' : '?page=' + encodeURIComponent(page)), body ? {method: 'POST', body: JSON.stringify(body), signal: ctl.signal} : {signal: ctl.signal})
+      .then(r => r.json()).finally(() => clearTimeout(t));
+  });
+  if (!window.commentsDemo && !(COMMENTS_URL && (COMMENTS_ON || location.hash === '#try-comments'))) return; // not switched on yet: the section stays hidden
+  const page = box.dataset.comments, list = box.querySelector('.cm-list'), f = box.querySelector('form'), err = f.querySelector('.err'), note = f.querySelector('.ok');
+  const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; };
+  const add = c => {
+    const li = el('li'), who = el('div', 'cm-who'), day = new Date(c.at);
+    who.append(el('b', '', c.name), el('span', '', day.toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric'})));
+    li.append(who, el('p', 'cm-text', c.text));
+    if (c.reply) {
+      const r = el('div', 'cm-reply'), w = el('div', 'cm-who'), i = el('img');
+      i.src = (document.body.dataset.root || '') + 'assets/img/liam-avatar.jpg'; i.alt = '';
+      w.append(i, el('b', '', 'Liam')); r.append(w, el('p', 'cm-text', c.reply)); li.append(r);
+    }
+    list.append(li); list.hidden = false;
+  };
+  box.hidden = false;
+  send(page).then(d => { if (d.ok) d.comments.forEach(add); }).catch(() => {}); // if they can't load, the box still works
+  let began = 0;
+  f.addEventListener('input', () => { began = began || Date.now(); note.textContent = ''; });
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const v = n => f.elements[n].value.trim(), go = f.querySelector('button');
+    err.textContent = note.textContent = '';
+    const miss = !v('text') ? ['text', 'Write a comment first.'] : !v('name') ? ['name', 'Add your name first.'] : v('email') && !/^\S+@\S+\.\S+$/.test(v('email')) ? ['email', 'That email looks off. Fix it, or leave it blank.'] : null;
+    if (miss) { err.textContent = miss[1]; f.elements[miss[0]].focus(); return; }
+    const c = {page, name: v('name'), text: v('text'), email: v('email'), website: f.elements.website.value, seconds: began ? (Date.now() - began) / 1000 : null};
+    go.disabled = true; go.textContent = 'Posting…';
+    let d = {}; try { d = await send(page, c); } catch (x) {}
+    go.disabled = false; go.textContent = 'Post comment';
+    if (!d.ok) { err.innerHTML = 'That didn’t post, but your words are still here. Try again, or email <a href="mailto:liamsoper@gmail.com">liamsoper@gmail.com</a>.'; return; }
+    if (d.status === 'published') { add({name: c.name, text: c.text, at: Date.now()}); note.textContent = 'It’s up. Thank you!'; }
+    else note.textContent = 'Got it, thank you. I read this one before it goes up.';
+    f.elements.text.value = ''; began = 0;
+  });
+});
+
 /* Light and dark: the choice is remembered, and the booking page reads the same one */
 const tgl = document.querySelector('.tgl'), page = document.documentElement;
 const drawTheme = () => {
